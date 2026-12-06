@@ -57,7 +57,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 <a class="skip" href="#avatar">Skip to the avatar quiz</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top"><img class="lt" src="mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
-  <div class="links"><a href="#story">My story</a><a href="#science">Why yoga</a><a href="#meet">Avatars</a><a href="#avatar">Take the quiz</a><a href="#classes">Classes</a></div>
+  <div class="links"><a href="#meet-nats">Meet Nats</a><a href="#story">My story</a><a href="#science">Why yoga</a><a href="#meet">Avatars</a><a href="#avatar">Take the quiz</a><a href="#classes">Classes</a></div>
   <a class="btn" href="#book">Free session</a>
 </div></nav>
 
@@ -87,6 +87,25 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <div class="ring" id="ring"></div>
   </div>
 </div></header>
+
+<style>
+.meet .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vid{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 20px 50px #14294b30}
+.vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid .play{position:relative;width:78px;height:78px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 8px 30px #0005;transition:transform .2s}
+.vid button:hover .play,.vid button:focus-visible .play{transform:scale(1.08)}.vid button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.vid .play::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #14294b}
+@media(max-width:760px){.meet .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band meet" id="meet-nats"><div class="wrap">
+  <div class="vid" id="vid"><button id="vidBtn" aria-label="Play Nats' introduction video"><img src="https://i.ytimg.com/vi/fw6JSlnquLw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button></div>
+  <div>
+    <h2>Say hello to Nats</h2>
+    <p>Before you book, see who you'll be practising with. A short introduction to Nats and how she teaches.</p>
+    <div class="cta"><a class="btn" href="#book">Book a free session</a><a class="btn ghost" href="#avatar">Find my avatar</a></div>
+  </div>
+</div></section>
 
 <style>
 .story{background:var(--mist)}
@@ -350,12 +369,13 @@ footer .soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6
 // Fill these in to make contact links live. WhatsApp: country code + number, digits only.
 // ===== SETTINGS: fill these in (see SETUP.md) =====
 const CONFIG={
- whatsapp:"",      // e.g. "919876543210" (country code + number, digits only)
+ whatsapp:"919922009105", // e.g. "919876543210" (country code + number, digits only)
  instagram:"",     // e.g. "yogabynats" (without @)
  email:"",         // e.g. "hello@yogabynats.com"
  calLink:"",       // booking calendar link, e.g. "https://cal.com/yogabynats/free-consultation"
  sheetUrl:"",      // Google Apps Script web app URL that saves leads (see leads.gs)
  goatcounter:"",   // GoatCounter site code for visitor stats, e.g. "yogabynats"
+ youtube:"fw6JSlnquLw", // intro video id
  photo:"",         // e.g. "photos/nats.webp"
  testimonials:[]   // e.g. [{quote:"...",name:"Priya",detail:"1:1 student, 6 months"}]
 };
@@ -668,6 +688,7 @@ if(FRIEND){const F=EL[FRIEND];const fb=$("friend");fb.hidden=false;fb.innerHTML=
  if(fm)setTimeout(()=>$("avatar").scrollIntoView({block:"start"}),300)}
 
 // optional content: photo, testimonials, calendar, analytics
+$("vidBtn").addEventListener("click",()=>{track("video-play");$("vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtube)}?autoplay=1&rel=0" title="Nats introduces herself" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
 if(CONFIG.photo){$("photo").src=CONFIG.photo;$("photo").hidden=false}
 if(CONFIG.testimonials.length){$("words").hidden=false;$("wgrid").innerHTML=CONFIG.testimonials.map(t=>`<blockquote><p>"${esc(t.quote)}"</p><cite>${esc(t.name)}${t.detail?", "+esc(t.detail):""}</cite></blockquote>`).join("")}
 if(CONFIG.calLink){$("calWrap").hidden=false;$("calBtn").href=CONFIG.calLink;$("calBtn").addEventListener("click",()=>track("calendar-click"))}
@@ -679,6 +700,7 @@ $("yr").textContent=new Date().getFullYear();
 const soc=[];
 if(CONFIG.whatsapp)soc.push(`<a href="https://wa.me/${esc(CONFIG.whatsapp)}">WhatsApp +${esc(CONFIG.whatsapp)}</a>`);
 if(CONFIG.instagram)soc.push(`<a href="https://instagram.com/${esc(CONFIG.instagram)}">Instagram @${esc(CONFIG.instagram)}</a>`);
+if(CONFIG.youtube)soc.push(`<a href="https://youtu.be/${esc(CONFIG.youtube)}">Watch on YouTube</a>`);
 if(CONFIG.email)soc.push(`<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
 $("soc").innerHTML=soc.join("");
 

@@ -11,7 +11,7 @@
 
 const NATS_EMAIL = "";            // where new-lead notifications go, e.g. "hello@yogabynats.com"
 const WEBSITE = "https://arahanthyadav-alt.github.io/yoga-by-nats/";
-const WHATSAPP = "";              // optional, e.g. "919876543210" — shown in the plan email
+const WHATSAPP = "919922009105";            // optional, e.g. "919876543210" — shown in the plan email
 
 function doPost(e) {
   try {
