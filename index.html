@@ -67,11 +67,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero h1{font-size:clamp(42px,6vw,68px);margin-bottom:.3em}
 .hero .lead{font-size:19px;color:var(--soft)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--card) 0 52%,var(--mist) 53% 100%)}
+.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;border-radius:50%;background:radial-gradient(circle closest-side,var(--card) 0 63%,var(--mist) 64% 100%)}
 .orbit .logo{position:absolute;left:50%;top:50%;width:41%;transform:translate(-50%,-50%)}
 .ring{position:absolute;inset:0;animation:spin 90s linear infinite}
-.ring span{position:absolute;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 6px 18px #14294b22;padding:6%}
-.ring span b{display:block;width:100%;height:100%;animation:spin 90s linear infinite reverse}.ring svg{width:100%;height:100%;display:block}
+.ring span{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 6px 18px #14294b22;display:grid;place-items:center}
+.ring span b{display:block;width:74%;height:74%;animation:spin 90s linear infinite reverse}.ring svg{width:100%;height:100%;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .note{font-size:14px;color:var(--soft);margin-top:14px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta{justify-content:center}.orbit{max-width:360px;order:-1}}
@@ -233,8 +233,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .rhead h3{font-size:clamp(36px,5vw,54px);margin:2px 0 6px}.rhead .badge{width:190px;height:190px;border-radius:50%;background:#ffffff1f;padding:24px}
 .badge svg{width:100%;height:100%;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
 .joke{font:italic 500 24px/1.25 "Cormorant Garamond",serif;margin:8px 0 0}
-.sound{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff73;background:#ffffff14;color:#fff;font:500 14px Jost,sans-serif;cursor:pointer;margin-bottom:10px}
-.sound i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.4}.sound.on i{opacity:1;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.7)}}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:24px 0 14px;padding-bottom:6px;scroll-snap-type:x mandatory}
 .tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff59;background:transparent;color:#fff;font:500 15px Jost,sans-serif;cursor:pointer}
 .tabs button.on{background:#fff;color:var(--b1);border-color:#fff}
@@ -452,7 +450,7 @@ try{const s=JSON.parse(localStorage.getItem("ybn-quiz2")||"null");if(s&&Array.is
 const save=()=>{try{localStorage.setItem("ybn-quiz2",JSON.stringify({ans,step}))}catch(e){}};
 
 // element ring in hero
-$("ring").innerHTML=ORDER.map((k,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return `<span style="left:${50+45*Math.cos(a)}%;top:${50+45*Math.sin(a)}%"><b>${char(k)}</b></span>`}).join("");
+$("ring").innerHTML=ORDER.map((k,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return `<span style="left:${50+40.5*Math.cos(a)}%;top:${50+40.5*Math.sin(a)}%"><b>${char(k)}</b></span>`}).join("");
 $("gal").innerHTML=ORDER.map(k=>`<a class="av" href="#avatar" style="--c:${EL[k].c}">${char(k)}<h3>${EL[k].avatar}</h3><p class="el">${EL[k].name}</p><p>${EL[k].joke}</p></a>`).join("");
 
 // shuffle option order per question, stable per visit
@@ -475,58 +473,24 @@ const X={
  earth:{b1:"#3a2c1b",b2:"#7a5d38",
   why:"You have the stamina; what you need is spark. A warming, flowing practice gets energy moving and lifts heaviness from body and mood.",
   breath:{name:"Wake-up breath",how:"Brisk, even breaths through the nose. Sit tall and let each inhale lift your chest.",ph:[["Breathe in",3],["Breathe out",3]]},
-  pose:{name:"Chair pose (Utkatasana)",steps:["Stand with feet hip-width apart.","Breathe in and raise your arms overhead.","Breathe out and bend your knees as if sitting back into a chair, weight in your heels.","Hold for 5 breaths, then rise as you breathe in."],care:"Knees sensitive? Bend only a little."},
-  music:{drone:[65.41,98],scale:[261.6,293.7,329.6,392,440],tempo:2400,wave:"triangle",fx:"none",decay:2.6}},
+  pose:{name:"Chair pose (Utkatasana)",steps:["Stand with feet hip-width apart.","Breathe in and raise your arms overhead.","Breathe out and bend your knees as if sitting back into a chair, weight in your heels.","Hold for 5 breaths, then rise as you breathe in."],care:"Knees sensitive? Bend only a little."}},
  water:{b1:"#0c2d45",b2:"#2f78a3",
   why:"You flow easily; what you need is structure. Strength-building holds give your flexibility a stable base and steady your emotional tides.",
   breath:{name:"Box breathing",how:"Four equal sides: in, hold, out, hold. It steadies the waves. Skip the holds if you feel dizzy.",ph:[["Breathe in",4],["Hold",4],["Breathe out",4],["Hold",4]]},
-  pose:{name:"Warrior II (Virabhadrasana II)",steps:["Step your feet wide apart, about one leg's length.","Turn your right foot out and your left toes slightly in.","Bend your right knee over your ankle and stretch your arms out wide.","Look over your right hand and hold for 5 breaths, then switch sides."],care:"Keep your front knee pointing over your toes."},
-  music:{drone:[110,164.8],scale:[440,523.3,587.3,659.3,784,880],tempo:1000,wave:"sine",fx:"none",decay:3}},
+  pose:{name:"Warrior II (Virabhadrasana II)",steps:["Step your feet wide apart, about one leg's length.","Turn your right foot out and your left toes slightly in.","Bend your right knee over your ankle and stretch your arms out wide.","Look over your right hand and hold for 5 breaths, then switch sides."],care:"Keep your front knee pointing over your toes."}},
  fire:{b1:"#3a120c",b2:"#a8452a",
   why:"You have drive to spare; what you need is cooling and surrender. Slower, non-competitive practice helps you recover instead of burn out.",
   breath:{name:"Cooling long exhale",how:"Breathe in through the nose, then out slowly through softly pursed lips, twice as long.",ph:[["Breathe in",4],["Breathe out",8]]},
-  pose:{name:"Child's pose (Balasana)",steps:["Kneel with big toes together and knees apart.","Sit your hips back towards your heels.","Fold forward and rest your forehead down, arms long or by your sides.","Stay for 8 to 10 slow breaths, lengthening each exhale."],care:"Knees uncomfortable? Put a cushion between hips and heels."},
-  music:{drone:[73.42,110],scale:[293.7,349.2,392,440,523.3],tempo:1700,wave:"triangle",fx:"crackle",decay:2.2}},
+  pose:{name:"Child's pose (Balasana)",steps:["Kneel with big toes together and knees apart.","Sit your hips back towards your heels.","Fold forward and rest your forehead down, arms long or by your sides.","Stay for 8 to 10 slow breaths, lengthening each exhale."],care:"Knees uncomfortable? Put a cushion between hips and heels."}},
  air:{b1:"#123847",b2:"#4f97b3",
   why:"You have ideas and energy; what you need is roots. Slow, grounding practice and a steady routine calm a busy mind and improve sleep.",
   breath:{name:"Grounding breath",how:"In through the nose, a short pause, then a long, slow breath out. Feel your feet on the floor. Skip the pause if it feels uncomfortable.",ph:[["Breathe in",4],["Pause",2],["Breathe out",6]]},
-  pose:{name:"Tree pose (Vrikshasana)",steps:["Stand tall and shift your weight to your left foot.","Place your right foot on your inner calf or thigh, never on the knee.","Bring your hands together at your heart and fix your gaze on one still point.","Hold for 5 breaths, then switch sides."],care:"Wobbly? Stand next to a wall. Wobbling is part of it."},
-  music:{drone:[146.8,220],scale:[587.3,659.3,740,880,987.8,1174.7],tempo:1400,wave:"sine",fx:"wind",decay:2.4}},
+  pose:{name:"Tree pose (Vrikshasana)",steps:["Stand tall and shift your weight to your left foot.","Place your right foot on your inner calf or thigh, never on the knee.","Bring your hands together at your heart and fix your gaze on one still point.","Hold for 5 breaths, then switch sides."],care:"Wobbly? Stand next to a wall. Wobbling is part of it."}},
  space:{b1:"#100c26",b2:"#43377a",
   why:"You live richly in your mind; what you need is your body. Slow, body-aware practice brings you back down to earth, gently.",
   breath:{name:"Body-scan breath",how:"Slow, even breaths. On each breath out, notice one part of your body: feet, legs, belly, hands, shoulders, face.",ph:[["Breathe in",5],["Breathe out",5]]},
-  pose:{name:"Legs up the wall (Viparita Karani)",steps:["Sit sideways with one hip touching a wall.","Lie back as you swing your legs up the wall.","Rest your arms by your sides, palms up.","Stay for 3 to 5 minutes, feeling the weight of your body."],care:"Skip it if you're pregnant, have glaucoma or uncontrolled high blood pressure, unless your doctor says it's fine."},
-  music:{drone:[55,82.41,164.8],scale:[329.6,392,493.9,587.3,659.3,987.8],tempo:2700,wave:"sine",fx:"none",decay:4}}
+  pose:{name:"Legs up the wall (Viparita Karani)",steps:["Sit sideways with one hip touching a wall.","Lie back as you swing your legs up the wall.","Rest your arms by your sides, palms up.","Stay for 3 to 5 minutes, feeling the weight of your body."],care:"Skip it if you're pregnant, have glaucoma or uncontrolled high blood pressure, unless your doctor says it's fine."}}
 };
-
-// ---- ambient music (Web Audio, generated live) ----
-const AU={ctx:null,master:null,stops:[],timer:null,on:false};
-function startMusic(k){
- stopMusic();const M=X[k].music;
- try{AU.ctx=AU.ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return false}
- const c=AU.ctx;c.resume&&c.resume();
- const m=c.createGain();m.gain.value=0;m.connect(c.destination);m.gain.linearRampToValueAtTime(.16,c.currentTime+3);AU.master=m;
- const dl=c.createDelay();dl.delayTime.value=.42;const fb=c.createGain();fb.gain.value=.38;const lp=c.createBiquadFilter();lp.frequency.value=1600;
- dl.connect(fb);fb.connect(lp);lp.connect(dl);dl.connect(m);
- M.drone.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
-  o.type="sine";o.frequency.value=f;g.gain.value=.11/(i+1);l.frequency.value=.07+i*.03;lg.gain.value=.05/(i+1);l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(m);o.start();l.start();AU.stops.push(o,l)});
- if(M.fx!=="none"){const n=c.createBufferSource(),buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<d.length;i++)d[i]=M.fx==="crackle"?(Math.random()<.0009?(Math.random()*2-1):0):(Math.random()*2-1);
-  n.buffer=buf;n.loop=true;const f=c.createBiquadFilter(),g=c.createGain();
-  if(M.fx==="wind"){f.type="bandpass";f.frequency.value=500;f.Q.value=.8;g.gain.value=.06;const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.08;lg.gain.value=300;l.connect(lg);lg.connect(f.frequency);l.start();AU.stops.push(l)}
-  else{f.type="highpass";f.frequency.value=1200;g.gain.value=.5}
-  n.connect(f);f.connect(g);g.connect(m);n.start();AU.stops.push(n)}
- const note=()=>{const f=M.scale[Math.floor(Math.random()*M.scale.length)],o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
-  o.type=M.wave;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+M.decay);
-  o.connect(g);g.connect(m);g.connect(dl);o.start(t);o.stop(t+M.decay+.1)};
- note();AU.timer=setInterval(()=>{note();if(Math.random()<.3)setTimeout(note,M.tempo/2)},M.tempo);
- AU.on=true;return true;
-}
-function stopMusic(){
- clearInterval(AU.timer);AU.on=false;
- if(AU.master&&AU.ctx){const m=AU.master,st=AU.stops;m.gain.cancelScheduledValues(AU.ctx.currentTime);m.gain.setTargetAtTime(0,AU.ctx.currentTime,.4);setTimeout(()=>{st.forEach(o=>{try{o.stop()}catch(e){}});m.disconnect()},1500)}
- AU.stops=[];AU.master=null;
-}
 
 // ---- particles ----
 const FX={raf:0,ro:null};
@@ -566,7 +530,7 @@ function startBreath(k){
  tick();
 }
 
-let tab=0,musicOk=false;
+let tab=0;
 let FRIEND=null;try{FRIEND=sessionStorage.getItem("ybn-friend")}catch(e){}
 const fm=location.hash.match(/^#from-(earth|water|fire|air|space)$/);if(fm){FRIEND=fm[1];try{sessionStorage.setItem("ybn-friend",FRIEND)}catch(e){}}
 let TABS=[];const baseTabs=["You","Superpowers","Watch-outs","Your yoga","Breathe","Try a pose"];
@@ -615,7 +579,6 @@ function showResult(playNow){
  const box=$("qbox");box.classList.add("res");box.style.setProperty("--b1",Y.b1);box.style.setProperty("--b2",Y.b2);
  box.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="in">
   <div class="rhead"><div>
-   <button class="sound" id="sound"><i></i><span>Play ambient sound</span></button>
    <div class="qcount">Your yoga avatar</div><h3 tabindex="-1">${E.avatar}</h3><p class="mix" style="margin:0">${E.name} element${mixed?` + ${EL[sec].name}`:""}</p>
    <p class="joke">"${E.joke}"</p><p style="margin-top:10px">${E.line}</p></div>
    <div class="badge">${char(top)}</div></div>
@@ -626,12 +589,10 @@ function showResult(playNow){
   <p class="small" style="margin-top:14px">A fun wellness and personality guide, not a medical assessment. <button class="restart-link" id="restart" style="color:#fff;text-decoration:underline">Retake the quiz</button></p>
  </div>`;
  showTab(0);startFx(top);if(playNow)setTimeout(()=>box.querySelector("h3").focus({preventScroll:true}),50);
- if(playNow&&startMusic(top))setSound(true);
  if(CONFIG.sheetUrl)$("planRow").hidden=false;
  $("avatarTag").textContent=`Your avatar: ${E.avatar} (${E.name}${mixed?" + "+EL[sec].name:""}). It will be included with your message.`;
 }
-function setSound(on){const b=$("sound");if(!b)return;b.classList.toggle("on",on);b.querySelector("span").textContent=on?"Sound on · tap to mute":"Play ambient sound"}
-function clearResult(){$("planRow").hidden=true;stopMusic();stopBreath();cancelAnimationFrame(FX.raf);if(FX.ro)FX.ro.disconnect();$("qbox").classList.remove("res")}
+function clearResult(){$("planRow").hidden=true;stopBreath();cancelAnimationFrame(FX.raf);if(FX.ro)FX.ro.disconnect();$("qbox").classList.remove("res")}
 $("qbox").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.i!==undefined){const i=+b.dataset.i,a=ans[step]||[];ans[step]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();
@@ -640,7 +601,6 @@ $("qbox").addEventListener("click",e=>{
  if(b.dataset.t!==undefined){showTab(+b.dataset.t);return}
  if(b.id==="pPrev"){showTab(Math.max(0,tab-1));return}
  if(b.id==="pNext"){if(tab<TABS.length-1)showTab(tab+1);else $("book").scrollIntoView({block:"start"});return}
- if(b.id==="sound"){if(AU.on){stopMusic();setSound(false)}else if(result&&startMusic(result.top))setSound(true);return}
  if(b.id==="brBtn"){if(BR.running)stopBreath();else startBreath(result.top);return}
  if(b.id==="back"){step--;save();render()}
  if(b.id==="restart"){clearResult();ans=[];step=0;result=null;save();$("avatarTag").textContent="";render()}
