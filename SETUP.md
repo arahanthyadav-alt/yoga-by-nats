@@ -17,7 +17,7 @@ In `CONFIG`, fill in:
 5. **Deploy → New deployment → Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy.
 6. Copy the web app URL (ends in `/exec`) into `CONFIG.sheetUrl`.
 
-The booking form then saves each lead to the "Leads" tab, emails Nats, and offers visitors a free
+The booking form then saves each lead to the "Leads" tab, emails Natasha, and offers visitors a free
 7-day starter plan for their avatar by email.
 
 ## 3. Booking calendar (optional)

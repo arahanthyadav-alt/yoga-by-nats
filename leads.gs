@@ -3,7 +3,7 @@
  *
  * What it does when someone sends the booking form on the website:
  *   1. Adds a row to the "Leads" tab of this Google Sheet.
- *   2. Emails Nats a notification with their details.
+ *   2. Emails Natasha a notification with their details.
  *   3. If they ticked the box, emails them a 7-day starter plan for their avatar.
  *
  * Setup (about 5 minutes) — see SETUP.md for the step-by-step.
@@ -126,7 +126,7 @@ function sendPlan_(d) {
     '<table style="border-collapse:collapse;width:100%;background:#f3f6fb;border-radius:12px">' + days + '</table>' +
     '<p style="margin-top:24px">Want a plan made just for your body? Book your free consultation:</p>' +
     '<p><a href="' + book + '" style="background:#14294b;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none">Book my free session</a></p>' +
-    '<p style="color:#6b7690;font-size:13px">Love,<br>Nats · Yoga by Nats</p></div>';
+    '<p style="color:#6b7690;font-size:13px">Love,<br>Natasha · Yoga by Nats</p></div>';
   MailApp.sendEmail({ to: d.email, subject: "Your 7-day plan for " + p.name, htmlBody: html, name: "Yoga by Nats" });
 }
 
