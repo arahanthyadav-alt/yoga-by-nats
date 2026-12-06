@@ -604,7 +604,7 @@ function showTab(i){
  const pn=$("panel");pn.innerHTML=panel(i);pn.style.animation="none";pn.offsetHeight;pn.style.animation="";
  requestAnimationFrame(()=>pn.querySelectorAll(".meter i").forEach(x=>x.style.width=x.dataset.w+"%"));
  $("pPrev").style.visibility=i?"visible":"hidden";$("pNext").textContent=i<TABS.length-1?`Next: ${TABS[i+1]}`:"Book my free session";
- document.querySelector(".tabs .on").scrollIntoView({block:"nearest",inline:"nearest"});
+ {const on=document.querySelector(".tabs .on"),st=on&&on.parentElement;if(st){const l=on.offsetLeft-st.offsetLeft,r=l+on.offsetWidth;if(l<st.scrollLeft)st.scrollLeft=l-8;else if(r>st.scrollLeft+st.clientWidth)st.scrollLeft=r-st.clientWidth+8}}
 }
 function showResult(playNow){
  const s=score();const ranked=[...ORDER].sort((a,b)=>s[b]-s[a]);
@@ -663,6 +663,9 @@ $("mgrid").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(c)
 // floating CTA
 const fl=$("float"),inView=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};addEventListener("scroll",()=>fl.classList.toggle("show",scrollY>700&&!inView($("book"))&&!inView($("avatar"))),{passive:true});
 
+// always land at the top of the page on open/reload
+try{history.scrollRestoration="manual"}catch(e){}
+if(!location.hash||fm)scrollTo(0,0);addEventListener("load",()=>{if(!location.hash)scrollTo(0,0)});
 // story card image (1080x1920)
 async function saveCard(k){
  const E=EL[k],Y=X[k],c=document.createElement("canvas");c.width=1080;c.height=1920;const g=c.getContext("2d");
@@ -689,7 +692,7 @@ async function saveCard(k){
 
 // friend banner
 if(FRIEND){const F=EL[FRIEND];const fb=$("friend");fb.hidden=false;fb.innerHTML=`${char(FRIEND)}<p>A friend of yours is <strong>${F.avatar}</strong>. Take the quiz to find your avatar and see how you two match.</p>`;
- if(fm)setTimeout(()=>$("avatar").scrollIntoView({block:"start"}),300)}
+ if(fm)try{history.replaceState(null,"",location.pathname)}catch(e){}}
 
 // optional content: photo, testimonials, calendar, analytics
 $("vidBtn").addEventListener("click",()=>{track("video-play");$("vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtube)}?autoplay=1&rel=0" title="Nats introduces herself" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
