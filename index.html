@@ -288,7 +288,7 @@ details p{color:var(--soft);margin:0 0 14px}.faq{max-width:820px}
 </style>
 <section class="band" id="first"><div class="wrap">
   <h2>Your free consultation, step by step</h2>
-  <p>Twenty relaxed minutes, online or in person. No pressure and no obligation.</p>
+  <p>Fifteen relaxed minutes, online or in person. No pressure and no obligation.</p>
   <ol class="steps">
     <li><b>We talk</b><span>Your health history, lifestyle, injuries and what you want from yoga.</span></li>
     <li><b>We read your avatar</b><span>What your element says about how you move, rest and handle stress.</span></li>
@@ -326,7 +326,7 @@ textarea{min-height:84px;resize:vertical}
 <section class="band book" id="book"><div class="wrap">
   <div>
     <h2>Book your free consultation</h2>
-    <p>A relaxed 20-minute chat about your body, your health history and what you want from yoga. If you've taken the avatar quiz, your result is attached automatically so we can start from there.</p>
+    <p>A relaxed 15-minute chat about your body, your health history and what you want from yoga. If you've taken the avatar quiz, your result is attached automatically so we can start from there.</p>
     <p class="small">No pressure and no commitment. Your details are used only to get in touch with you about yoga.</p>
     <p class="small" id="avatarTag"></p>
     <div id="calWrap" hidden><p style="margin-top:20px"><strong>Prefer to pick a time yourself?</strong></p><a class="btn ghost" id="calBtn" href="#">See open slots</a></div>
@@ -372,7 +372,7 @@ const CONFIG={
  whatsapp:"919922009105", // e.g. "919876543210" (country code + number, digits only)
   instagram:"yogabynats", // e.g. "yogabynats" (without @)
  email:"yogabynats@gmail.com", // e.g. "hello@yogabynats.com"
- calLink:"",       // booking calendar link, e.g. "https://cal.com/yogabynats/free-consultation"
+  calLink:"https://cal.com/natasha-sajy-george-4gmmu8/15min", // booking calendar link, e.g. "https://cal.com/yogabynats/free-consultation"
   sheetUrl:"https://script.google.com/macros/s/AKfycbwH1ZY0lTapdbsO2AUhxlr1Xf80QwD2ggjC0Y_JeJMPLxGYka5PW5tprrx2BtwAYJ58fQ/exec", // Google Apps Script web app URL that saves leads (see leads.gs)
  goatcounter:"",   // GoatCounter site code for visitor stats, e.g. "yogabynats"
  youtube:"fw6JSlnquLw", // intro video id
@@ -619,7 +619,7 @@ function showResult(playNow){
   <div class="tabs" role="tablist" aria-label="Your result">${TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t}</button>`).join("")}</div>
   <div class="panel" id="panel" role="tabpanel"></div>
   <div class="pnav"><button class="btn ghost" id="pPrev">Back</button><button class="btn" id="pNext">Next</button></div>
-  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 20-minute consultation. Your avatar result comes with you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book" id="rBook">Book free session</a>${CONFIG.calLink?`<a class="btn ghost" style="color:#14294b;border-color:#14294b" href="${esc(CONFIG.calLink)}">Pick a time</a>`:""}</div></div>
+  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 15-minute consultation. Your avatar result comes with you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book" id="rBook">Book free session</a>${CONFIG.calLink?`<a class="btn ghost" style="color:#14294b;border-color:#14294b" href="${esc(CONFIG.calLink)}">Pick a time</a>`:""}</div></div>
   <p class="small" style="margin-top:14px">A fun wellness and personality guide, not a medical assessment. <button class="restart-link" id="restart" style="color:#fff;text-decoration:underline">Retake the quiz</button></p>
  </div>`;
  showTab(0);startFx(top);if(playNow)setTimeout(()=>box.querySelector("h3").focus({preventScroll:true}),50);
