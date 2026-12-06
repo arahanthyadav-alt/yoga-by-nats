@@ -20,7 +20,7 @@ function doPost(e) {
     sheet.appendRow([
       new Date(), clean_(d.name), clean_(d.phone), clean_(d.email), clean_(d.interest),
       d.freeSession ? "Yes" : "No", clean_(d.avatarText), clean_(d.friend), clean_(d.notes),
-      d.wantPlan ? "Sent" : "No", "New"
+      (d.wantPlan && PLANS[d.avatar]) ? "Sent" : "No", "New"
     ]);
     if (NATS_EMAIL) notifyNats_(d);
     if (d.wantPlan && d.email && PLANS[d.avatar]) sendPlan_(d);

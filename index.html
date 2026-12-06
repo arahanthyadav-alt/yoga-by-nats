@@ -29,6 +29,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#0d1a30);--ink:light-dark(#14294b,#ece9f6);--soft:light-dark(#4a5a75,#b9bfd3);--mist:light-dark(#e8eef6,#13244079);--card:light-dark(#ffffff,#152a4a);--line:light-dark(#d5dceb,#2a3f63);--acc:light-dark(#6d5fb3,#b3a8ec);--accInk:light-dark(#fff,#0d1a30);--earth:#9a7b4f;--water:#3d7ea6;--fire:#d0603e;--air:#5fa8c2;--space:#7b68b8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}img{max-width:100%;height:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
 h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:26px}
@@ -67,7 +68,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero .lead{font-size:19px;color:var(--soft)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--card) 0 52%,var(--mist) 53% 100%)}
-.orbit .logo{position:absolute;left:50%;top:50%;width:52%;transform:translate(-50%,-50%)}
+.orbit .logo{position:absolute;left:50%;top:50%;width:41%;transform:translate(-50%,-50%)}
 .ring{position:absolute;inset:0;animation:spin 90s linear infinite}
 .ring span{position:absolute;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 6px 18px #14294b22;padding:6%}
 .ring span b{display:block;width:100%;height:100%;animation:spin 90s linear infinite reverse}.ring svg{width:100%;height:100%;display:block}
@@ -99,7 +100,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:760px){.meet .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band meet" id="meet-nats"><div class="wrap">
-  <div class="vid" id="vid"><button id="vidBtn" aria-label="Play Nats' introduction video"><img src="https://i.ytimg.com/vi/fw6JSlnquLw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button></div>
+  <div class="vid" id="vid"><button id="vidBtn" aria-label="Play Nats' introduction video"><img src="https://i.ytimg.com/vi/fw6JSlnquLw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.remove()"><span class="play"></span></button></div>
   <div>
     <h2>Say hello to Nats</h2>
     <p>Before you book, see who you'll be practising with. A short introduction to Nats and how she teaches.</p>
@@ -197,7 +198,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .av:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--c)}
 .av svg{width:96px;height:96px;display:block;margin:0 auto 8px}
 .av h3{font-size:22px;margin:0}.av .el{font-size:13px;color:var(--c);font-weight:600;margin:2px 0 8px}.av p{font-size:15px;color:var(--soft);margin:0 auto}
-@media(max-width:980px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.av svg{width:76px;height:76px}}
+@media(max-width:980px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .av:last-child{grid-column:1/-1;max-width:calc(50% - 7px);justify-self:center;width:100%}.av svg{width:76px;height:76px}}
 </style>
 <section class="band gallery" id="meet"><div class="wrap">
   <h2>Meet the five yoga avatars</h2>
@@ -207,10 +208,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 </div></section>
 
 <style>
-.quiz{background:var(--ink);color:var(--bg)}
+.quiz{background:light-dark(#14294b,#081325);color:#fff}
 .friend{display:flex;gap:16px;align-items:center;background:#ffffff14;border:1px solid #ffffff33;border-radius:20px;padding:14px 18px;margin-top:22px;max-width:860px}.friend svg{width:64px;height:64px;flex:none}.friend p{margin:0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px;text-align:center}.pair svg{width:90px;height:90px}.pair b{display:block;font:600 20px "Cormorant Garamond",serif}
-.quiz h2,.quiz p{color:var(--bg)}.quiz .qbox p{color:var(--ink)}.quiz .qbox .small,.quiz .qbox .mix{color:var(--soft)}.quiz .sub{opacity:.8}
+.quiz h2,.quiz p{color:#fff}.quiz .qbox p{color:var(--ink)}.quiz .qbox .small,.quiz .qbox .mix{color:var(--soft)}.quiz .sub{opacity:.85}
 .qbox{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,4vw,44px);margin-top:26px;max-width:860px}
 .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
 .qcount{font-size:14px;color:var(--soft);margin-bottom:6px}
@@ -247,11 +248,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .res .btn{background:#fff;color:var(--b1);border-color:#fff}.res .btn.ghost{background:transparent;color:#fff;border-color:#ffffffa6}
 .breath{display:grid;justify-items:center;gap:14px;text-align:center}
 .orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,color-mix(in srgb,var(--c) 70%,#fff) 45%,var(--c));transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;display:grid;place-items:center;box-shadow:0 0 60px #ffffff40}
-.orb span{color:#14294b;font:600 17px Jost,sans-serif;transform:scale(1.3)}
+.orb span{color:#14294b;font:600 22px Jost,sans-serif;transform:scale(1.4);text-align:center}
 .rcta{margin-top:20px;background:#fff;border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 .quiz .qbox.res .rcta p{color:#14294b;margin:0}.rcta strong{display:block;font:600 24px "Cormorant Garamond",serif;color:#14294b}
-.res .rcta .btn{background:#14294b;color:#fff;border-color:#14294b}
-@media(max-width:700px){.rhead{grid-template-columns:1fr;text-align:center}.rhead .badge{width:150px;height:150px;margin:0 auto;order:-1}.rcta{grid-template-columns:1fr;text-align:center}}
+.res .rcta .btn{background:#14294b;color:#fff;border-color:#14294b}.res .rcta .btn.ghost{background:transparent;color:#14294b;border-color:#14294b}.rbtns{display:flex;gap:10px;flex-wrap:wrap}
+.panel .share{flex-direction:column;align-items:center}
+@media(max-width:700px){.rhead{grid-template-columns:1fr;text-align:center}.rhead .badge{width:150px;height:150px;margin:0 auto;order:-1}.rcta{grid-template-columns:1fr;text-align:center}.rbtns{justify-content:center}}
 </style>
 <section class="band quiz" id="avatar"><div class="wrap">
   <h2>Know your yoga avatar</h2>
@@ -352,6 +354,7 @@ textarea{min-height:84px;resize:vertical}
 <style>
 footer{padding:40px max(5vw,18px);text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer img{height:120px;width:auto;margin:0 auto 10px}
+footer p{margin-inline:auto}.priv{max-width:620px;margin:14px auto 0;border:0}.priv summary{justify-content:center;gap:8px;min-height:44px}.priv summary::after{margin-left:0;font-size:18px}.priv p{text-align:left}
 footer .soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}footer .soc a{color:var(--ink)}
 </style>
 <style>.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 10px 30px #14294b40;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}.float.show{opacity:1;transform:none;pointer-events:auto}</style>
@@ -360,7 +363,7 @@ footer .soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6
   <img class="lt" src="logo-navy.webp" alt="Yoga by Nats" width="106" height="120" loading="lazy"><img class="dk" src="logo-light.webp" alt="" width="106" height="120" loading="lazy">
   <div class="soc" id="soc"></div>
   <div>Yoga supports, and does not replace, medical care. Please consult your doctor about any health condition.</div>
-  <details style="max-width:620px;margin:14px auto 0;border:0;text-align:left"><summary style="justify-content:center;min-height:44px">Privacy</summary><p>Your quiz answers stay in your own browser. If you send the booking form, your name, contact details, avatar result and notes go only to Nats, to arrange your session and send anything you asked for. They are never sold or shared. Ask any time to have them deleted.</p></details>
+  <details class="priv"><summary>Privacy</summary><p>Your quiz answers stay in your own browser. If you send the booking form, your name, contact details, avatar result and notes go only to Nats, to arrange your session and send anything you asked for. They are never sold or shared. Ask any time to have them deleted.</p></details>
   <p style="margin-top:14px">© <span id="yr"></span> Yoga by Nats</p>
 </footer>
 
@@ -540,7 +543,7 @@ function startFx(k){
    if(k==="earth"){q.y-=.00025*q.v;q.x+=Math.sin(t/2000+q.p)*.0002;g.fillStyle=`rgba(255,220,160,${.25+.35*q.r})`;g.beginPath();g.arc(q.x*W,q.y*H,1+q.r*2.5,0,7);g.fill()}
    if(k==="water"){q.y-=.0007*q.v;g.strokeStyle=`rgba(200,235,255,${.2+.4*q.r})`;g.lineWidth=1.2;g.beginPath();g.arc(q.x*W+Math.sin(t/700+q.p)*6,q.y*H,2+q.r*6,0,7);g.stroke()}
    if(k==="fire"){q.y-=.0012*q.v;q.x+=Math.sin(t/300+q.p)*.0006;g.fillStyle=`rgba(255,${150+q.r*80|0},70,${(.3+.6*q.r)*(.6+.4*Math.sin(t/120+q.p))})`;g.beginPath();g.arc(q.x*W,q.y*H,1+q.r*2.2,0,7);g.fill()}
-   if(k==="air"){q.x+=.0012*q.v;const y=q.y*H+Math.sin(t/900+q.p)*10;g.strokeStyle=`rgba(255,255,255,${.12+.3*q.r})`;g.lineWidth=1.5;g.beginPath();g.moveTo(q.x*W,y);g.lineTo(q.x*W+30+q.r*50,y);g.stroke()}
+   if(k==="air"){q.x+=.0012*q.v;const y=q.y*H+Math.sin(t/900+q.p)*10;g.strokeStyle=`rgba(255,255,255,${.05+.15*q.r})`;g.lineWidth=1.5;g.beginPath();g.moveTo(q.x*W,y);g.lineTo(q.x*W+30+q.r*50,y);g.stroke()}
    if(k==="space"){const a=.2+.8*Math.abs(Math.sin(t/(900+q.r*1500)+q.p));g.fillStyle=`rgba(255,255,255,${a*(.3+.7*q.r)})`;g.beginPath();g.arc(q.x*W,q.y*H,.6+q.r*1.6,0,7);g.fill();q.x+=.00004}
    if(q.y<-.05){q.y=1.05;q.x=Math.random()}if(q.x>1.1){q.x=-.15;q.y=Math.random()}
   }
@@ -619,15 +622,16 @@ function showResult(playNow){
   <div class="tabs" role="tablist" aria-label="Your result">${TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t}</button>`).join("")}</div>
   <div class="panel" id="panel" role="tabpanel"></div>
   <div class="pnav"><button class="btn ghost" id="pPrev">Back</button><button class="btn" id="pNext">Next</button></div>
-  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 15-minute consultation. Your avatar result comes with you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book" id="rBook">Book free session</a>${CONFIG.calLink?`<a class="btn ghost" style="color:#14294b;border-color:#14294b" href="${esc(CONFIG.calLink)}">Pick a time</a>`:""}</div></div>
+  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 15-minute consultation. Your avatar result comes with you.</p></div><div class="rbtns"><a class="btn" href="#book" id="rBook">Book free session</a>${CONFIG.calLink?`<a class="btn ghost" href="${esc(CONFIG.calLink)}" id="rCal" target="_blank" rel="noopener">Pick a time</a>`:""}</div></div>
   <p class="small" style="margin-top:14px">A fun wellness and personality guide, not a medical assessment. <button class="restart-link" id="restart" style="color:#fff;text-decoration:underline">Retake the quiz</button></p>
  </div>`;
  showTab(0);startFx(top);if(playNow)setTimeout(()=>box.querySelector("h3").focus({preventScroll:true}),50);
  if(playNow&&startMusic(top))setSound(true);
+ if(CONFIG.sheetUrl)$("planRow").hidden=false;
  $("avatarTag").textContent=`Your avatar: ${E.avatar} (${E.name}${mixed?" + "+EL[sec].name:""}). It will be included with your message.`;
 }
 function setSound(on){const b=$("sound");if(!b)return;b.classList.toggle("on",on);b.querySelector("span").textContent=on?"Sound on · tap to mute":"Play ambient sound"}
-function clearResult(){stopMusic();stopBreath();cancelAnimationFrame(FX.raf);if(FX.ro)FX.ro.disconnect();$("qbox").classList.remove("res")}
+function clearResult(){$("planRow").hidden=true;stopMusic();stopBreath();cancelAnimationFrame(FX.raf);if(FX.ro)FX.ro.disconnect();$("qbox").classList.remove("res")}
 $("qbox").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.i!==undefined){const i=+b.dataset.i,a=ans[step]||[];ans[step]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();
@@ -691,9 +695,10 @@ if(FRIEND){const F=EL[FRIEND];const fb=$("friend");fb.hidden=false;fb.innerHTML=
 $("vidBtn").addEventListener("click",()=>{track("video-play");$("vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtube)}?autoplay=1&rel=0" title="Nats introduces herself" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
 if(CONFIG.photo){$("photo").src=CONFIG.photo;$("photo").hidden=false}
 if(CONFIG.testimonials.length){$("words").hidden=false;$("wgrid").innerHTML=CONFIG.testimonials.map(t=>`<blockquote><p>"${esc(t.quote)}"</p><cite>${esc(t.name)}${t.detail?", "+esc(t.detail):""}</cite></blockquote>`).join("")}
-if(CONFIG.calLink){$("calWrap").hidden=false;$("calBtn").href=CONFIG.calLink;$("calBtn").addEventListener("click",()=>track("calendar-click"))}
+if(CONFIG.calLink){$("calWrap").hidden=false;$("calBtn").href=CONFIG.calLink;$("calBtn").target="_blank";$("calBtn").rel="noopener";$("calBtn").addEventListener("click",()=>track("calendar-click"))}
+document.addEventListener("click",e=>{if(e.target.closest("#rCal"))track("calendar-click")});
 if(CONFIG.goatcounter){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${CONFIG.goatcounter}.goatcounter.com/count`;document.body.appendChild(sc)}
-if(CONFIG.sheetUrl)$("planRow").hidden=false;
+
 $("yr").textContent=new Date().getFullYear();
 
 // contact links
@@ -702,16 +707,17 @@ if(CONFIG.whatsapp)soc.push(`<a href="https://wa.me/${esc(CONFIG.whatsapp)}">Wha
 if(CONFIG.instagram)soc.push(`<a href="https://instagram.com/${esc(CONFIG.instagram)}">Instagram @${esc(CONFIG.instagram)}</a>`);
 if(CONFIG.youtube)soc.push(`<a href="https://youtu.be/${esc(CONFIG.youtube)}">Watch on YouTube</a>`);
 if(CONFIG.email)soc.push(`<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
-$("soc").innerHTML=soc.join("");
+$("soc").innerHTML=soc.join("");$("soc").querySelectorAll("a").forEach(a=>{a.target="_blank";a.rel="noopener"});
 
 // lead form → Google Sheet (+ 7-day plan email) and/or WhatsApp
 let lastUrl="",lastMsg="";
 $("lead").addEventListener("submit",e=>{
  e.preventDefault();
  const v=id=>$(id).value.trim();
- const name=v("fName"),phone=v("fPhone"),email=v("fEmail"),wantPlan=CONFIG.sheetUrl&&$("fPlan").checked;
+ const name=v("fName"),phone=v("fPhone"),email=v("fEmail"),wantPlan=!!(CONFIG.sheetUrl&&result&&$("fPlan").checked);
  if(!name){$("fErr").textContent="Please add your name.";$("fName").focus();return}
  if(!phone&&!email){$("fErr").textContent="Please add a WhatsApp number or an email so Nats can reach you.";$("fPhone").focus();return}
+ const digits=phone.replace(/\D/g,"");if(phone&&(digits.length<10||digits.length>13)){$("fErr").textContent="Please check the WhatsApp number (10 digits, with country code if outside India).";$("fPhone").focus();return}
  if(email&&!/^\S+@\S+\.\S+$/.test(email)){$("fErr").textContent="That email doesn't look right.";$("fEmail").focus();return}
  if(wantPlan&&!email){$("fErr").textContent="Add your email to receive your 7-day plan, or untick that box.";$("fEmail").focus();return}
  $("fErr").textContent="";
@@ -719,7 +725,7 @@ $("lead").addEventListener("submit",e=>{
  if(result){const E=EL[result.top];av=`${E.avatar} - ${E.name}${result.mixed?" + "+EL[result.sec].name:""} (`+ORDER.map(k=>`${EL[k].name} ${Math.round(result.s[k]/Q.length*100)}%`).join(", ")+")"}
  const lead={name,phone,email,interest:v("fWant"),freeSession:$("fFree").checked,avatar:result?result.top:"",avatarText:av,friend:FRIEND||"",notes:v("fNote"),wantPlan:!!wantPlan,page:BASE};
  track("lead-submit");
- if(CONFIG.sheetUrl)fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead)}).catch(()=>{});
+ if(CONFIG.sheetUrl)fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead)}).catch(()=>{});
  lastMsg=`Hi Nats! I'd like to connect about yoga.\n\nName: ${name}\nWhatsApp: ${phone||"-"}\nEmail: ${email||"-"}\nInterested in: ${lead.interest}\nFree session: ${lead.freeSession?"Yes":"Not now"}\nYoga avatar: ${av}\nNotes: ${lead.notes||"-"}`;
  $("done").style.display="block";
  $("doneMail").textContent=wantPlan?" Your 7-day starter plan is on its way to your inbox (check spam too).":"";
