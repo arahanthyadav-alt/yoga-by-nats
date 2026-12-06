@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga by Nats</title>
+<meta name="description" content="Yoga for your nervous system, not just your hamstrings. Take the free Know Your Yoga Avatar quiz and book a free consultation with Nats in Bengaluru or online.">
+<link rel="canonical" href="https://arahanthyadav-alt.github.io/yoga-by-nats/">
+<meta name="theme-color" content="#14294b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yoga by Nats">
+<meta property="og:title" content="What's your yoga avatar? | Yoga by Nats">
+<meta property="og:description" content="Ten questions, two minutes. Find your element, your strengths and the yoga that suits you.">
+<meta property="og:url" content="https://arahanthyadav-alt.github.io/yoga-by-nats/">
+<meta property="og:image" content="https://arahanthyadav-alt.github.io/yoga-by-nats/og/og-main.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Yoga by Nats","description":"Yoga classes focused on nervous system regulation and balancing strength with flexibility. 1:1, small group and online.","url":"https://arahanthyadav-alt.github.io/yoga-by-nats/","image":"https://arahanthyadav-alt.github.io/yoga-by-nats/og/og-main.jpg","areaServed":"Bengaluru"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
 <style>
@@ -39,8 +53,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);ma
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
 </style>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><img class="lt" src="mark-navy.png" alt=""><img class="dk" src="mark-light.png" alt="">Yoga by Nats</a>
+<style>.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}.skip:focus{top:12px}</style>
+<a class="skip" href="#avatar">Skip to the avatar quiz</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><img class="lt" src="mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
   <div class="links"><a href="#story">My story</a><a href="#science">Why yoga</a><a href="#meet">Avatars</a><a href="#avatar">Take the quiz</a><a href="#classes">Classes</a></div>
   <a class="btn" href="#book">Free session</a>
 </div></nav>
@@ -67,7 +83,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <p class="note">1:1, small group and online classes</p>
   </div>
   <div class="orbit" aria-hidden="true">
-    <img class="logo lt" src="logo-navy.png" alt=""><img class="logo dk" src="logo-light.png" alt="">
+    <img class="logo lt" src="logo-navy.webp" alt="Yoga by Nats logo" width="423" height="480" fetchpriority="high"><img class="logo dk" src="logo-light.webp" alt="" width="423" height="480">
     <div class="ring" id="ring"></div>
   </div>
 </div></header>
@@ -88,7 +104,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <p>I live with PCOS. Yoga hasn't been a quick fix, but it has been one of my steadiest supports: a way to slow down, listen to my body and manage stress in a way I can actually feel, in my energy, my mood and how I relate to my own body.</p>
     <p>If you are on a similar journey with hormonal health, you are welcome here. Yoga works alongside medical care, never instead of it, and I always encourage students to keep their doctor in the loop.</p>
   </div>
-  <div class="facts">
+  <div class="facts"><img id="photo" hidden alt="Nats practising yoga" style="width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover" loading="lazy">
     <div class="fact"><strong>8+ years</strong><span>of personal, daily self-practice</span></div>
     <div class="fact"><strong>PCOS</strong><span>lived experience, so women's hormonal health is close to my heart</span></div>
     <div class="fact"><strong>Strength + softness</strong><span>every class builds both, at your pace</span></div>
@@ -173,6 +189,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 <style>
 .quiz{background:var(--ink);color:var(--bg)}
+.friend{display:flex;gap:16px;align-items:center;background:#ffffff14;border:1px solid #ffffff33;border-radius:20px;padding:14px 18px;margin-top:22px;max-width:860px}.friend svg{width:64px;height:64px;flex:none}.friend p{margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px;text-align:center}.pair svg{width:90px;height:90px}.pair b{display:block;font:600 20px "Cormorant Garamond",serif}
 .quiz h2,.quiz p{color:var(--bg)}.quiz .qbox p{color:var(--ink)}.quiz .qbox .small,.quiz .qbox .mix{color:var(--soft)}.quiz .sub{opacity:.8}
 .qbox{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,4vw,44px);margin-top:26px;max-width:860px}
 .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
@@ -219,6 +237,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 <section class="band quiz" id="avatar"><div class="wrap">
   <h2>Know your yoga avatar</h2>
   <p class="sub">Yoga traditions describe five elements in all of us: Earth, Water, Fire, Air and Space. One usually leads. Answer honestly, picking what feels like you most of the time, and see which element you are, your strengths, what to watch for, and the yoga styles that suit you.</p>
+  <div class="friend" id="friend" hidden></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
 </div></section>
 
@@ -269,6 +288,9 @@ details p{color:var(--soft);margin:0 0 14px}.faq{max-width:820px}
   <div class="cta"><a class="btn" href="#book">Book my free consultation</a></div>
 </div></section>
 
+<style>.words .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.words blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.words blockquote p{font:italic 500 21px/1.35 "Cormorant Garamond",serif}.words cite{font-style:normal;color:var(--soft);font-size:14px}</style>
+<section class="band words" id="words" hidden><div class="wrap"><h2>What students say</h2><div class="grid" id="wgrid"></div></div></section>
+
 <style>
 .book{background:var(--mist)}
 .book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -288,6 +310,7 @@ textarea{min-height:84px;resize:vertical}
     <p>A relaxed 20-minute chat about your body, your health history and what you want from yoga. If you've taken the avatar quiz, your result is attached automatically so we can start from there.</p>
     <p class="small">No pressure and no commitment. Your details are used only to get in touch with you about yoga.</p>
     <p class="small" id="avatarTag"></p>
+    <div id="calWrap" hidden><p style="margin-top:20px"><strong>Prefer to pick a time yourself?</strong></p><a class="btn ghost" id="calBtn" href="#">See open slots</a></div>
   </div>
   <form id="lead" novalidate>
     <label>Your name<input id="fName" autocomplete="name" required></label>
@@ -296,13 +319,14 @@ textarea{min-height:84px;resize:vertical}
       <label>Email<input id="fEmail" type="email" autocomplete="email"></label>
     </div>
     <label>I'm interested in
-      <select id="fWant"><option>A free trial session</option><option>1:1 sessions</option><option>Small group classes</option><option>Online classes</option><option>Yoga for hormonal balance / PCOS</option><option>Just exploring for now</option></select>
+      <select id="fWant"><option>A free trial session</option><option>1:1 sessions</option><option>Small group classes</option><option>Online classes</option><option>Yoga for hormonal balance / PCOS</option><option>A duo session with a friend</option><option>Just exploring for now</option></select>
     </label>
     <label>Anything I should know? (injuries, health conditions, goals)<textarea id="fNote"></textarea></label>
     <label class="chk"><input type="checkbox" id="fFree" checked> Yes, I'd like a free session</label>
+    <label class="chk" id="planRow" hidden><input type="checkbox" id="fPlan" checked> Email me a free 7-day starter plan for my avatar</label>
     <p class="err" id="fErr"></p>
     <button class="btn" type="submit">Send on WhatsApp</button>
-    <div class="done" id="done"><strong>Almost there.</strong> WhatsApp should open with your message ready; just press send. If it didn't open, <a id="waAgain" href="#">tap here</a> or <button type="button" class="btn ghost" id="copyMsg" style="min-height:40px;padding:0 14px;font-size:14px">copy your message</button></div>
+    <div class="done" id="done" role="status"><strong id="doneT">Almost there.</strong> <span id="doneWa"><span id="waTxt">WhatsApp should open with your message ready; just press send. If it didn't open, </span><a id="waAgain" href="#">tap here</a><span id="waOr"> or </span><button type="button" class="btn ghost" id="copyMsg" style="min-height:40px;padding:0 14px;font-size:14px">copy your message</button></span><span id="doneMail"></span></div>
   </form>
 </div></section>
 
@@ -314,15 +338,27 @@ footer .soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6
 <style>.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 10px 30px #14294b40;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}.float.show{opacity:1;transform:none;pointer-events:auto}</style>
 <a class="btn float" id="float" href="#book">Book a free session</a>
 <footer>
-  <img class="lt" src="logo-navy.png" alt="Yoga by Nats"><img class="dk" src="logo-light.png" alt="Yoga by Nats">
+  <img class="lt" src="logo-navy.webp" alt="Yoga by Nats" width="106" height="120" loading="lazy"><img class="dk" src="logo-light.webp" alt="" width="106" height="120" loading="lazy">
   <div class="soc" id="soc"></div>
   <div>Yoga supports, and does not replace, medical care. Please consult your doctor about any health condition.</div>
+  <details style="max-width:620px;margin:14px auto 0;border:0;text-align:left"><summary style="justify-content:center;min-height:44px">Privacy</summary><p>Your quiz answers stay in your own browser. If you send the booking form, your name, contact details, avatar result and notes go only to Nats, to arrange your session and send anything you asked for. They are never sold or shared. Ask any time to have them deleted.</p></details>
+  <p style="margin-top:14px">© <span id="yr"></span> Yoga by Nats</p>
 </footer>
 
 <script>
 {
 // Fill these in to make contact links live. WhatsApp: country code + number, digits only.
-const CONFIG={whatsapp:"",instagram:"",email:""};
+// ===== SETTINGS: fill these in (see SETUP.md) =====
+const CONFIG={
+ whatsapp:"",      // e.g. "919876543210" (country code + number, digits only)
+ instagram:"",     // e.g. "yogabynats" (without @)
+ email:"",         // e.g. "hello@yogabynats.com"
+ calLink:"",       // booking calendar link, e.g. "https://cal.com/yogabynats/free-consultation"
+ sheetUrl:"",      // Google Apps Script web app URL that saves leads (see leads.gs)
+ goatcounter:"",   // GoatCounter site code for visitor stats, e.g. "yogabynats"
+ photo:"",         // e.g. "photos/nats.webp"
+ testimonials:[]   // e.g. [{quote:"...",name:"Priya",detail:"1:1 student, 6 months"}]
+};
 
 const EL={
  earth:{name:"Earth",avatar:"The Sleepy Mountain",c:"#9a7b4f",sym:"earth",
@@ -508,25 +544,36 @@ function startBreath(k){
 }
 
 let tab=0,musicOk=false;
-const TABS=["You","Superpowers","Watch-outs","Your yoga","Breathe","Try a pose","Share"];
+let FRIEND=null;try{FRIEND=sessionStorage.getItem("ybn-friend")}catch(e){}
+const fm=location.hash.match(/^#from-(earth|water|fire|air|space)$/);if(fm){FRIEND=fm[1];try{sessionStorage.setItem("ybn-friend",FRIEND)}catch(e){}}
+let TABS=[];const baseTabs=["You","Superpowers","Watch-outs","Your yoga","Breathe","Try a pose"];
+const GIVES={earth:"steadiness and patience",water:"warmth and empathy",fire:"drive and focus",air:"ideas and lightness",space:"calm and perspective"};
+const NEEDS={earth:"a spark of energy",water:"structure",fire:"cooling down",air:"grounding",space:"feeling more in the body"};
+const BASE=location.origin+location.pathname.replace(/index\.html$/,"");
+const track=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
 function panel(i){
  const {top,sec,s,mixed}=result,E=EL[top],Y=X[top],ranked=[...ORDER].sort((a,b)=>s[b]-s[a]);
  const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
- const P=[
-  ()=>`<h4>Your element mix</h4><p>${mixed?`You're an even blend of ${E.name} and ${EL[sec].name}.`:`${E.name} leads, with ${EL[sec].name} close behind.`} Everyone has all five; this is your current balance, and it can shift with season, stress and life stage.</p>
+ const P={
+  "You":()=>`<h4>Your element mix</h4><p>${mixed?`You're an even blend of ${E.name} and ${EL[sec].name}.`:`${E.name} leads, with ${EL[sec].name} close behind.`} Everyone has all five; this is your current balance, and it can shift with season, stress and life stage.</p>
    <div class="meters">${ranked.map(k=>`<div class="meter"><span>${EL[k].name}</span><div><i data-w="${s[k]/Q.length*100}" style="background:${k===top?"#fff":EL[k].c}"></i></div><em>${Math.round(s[k]/Q.length*100)}%</em></div>`).join("")}</div>`,
-  ()=>`<h4>Your superpowers</h4>${L(E.pros)}<p class="small" style="margin-top:12px">Yoga doesn't change who you are. It helps you use these strengths without running yourself down.</p>`,
-  ()=>`<h4>What to watch out for</h4>${L(E.cons)}<p class="small" style="margin-top:12px">When one element runs the show for too long, it tips out of balance. That's where the right practice helps.</p>`,
-  ()=>`<h4>Yoga that suits you</h4><p>${Y.why}</p>${L(E.styles)}${mixed?`<p class="small" style="margin-top:12px">With your strong ${EL[sec].name} side, your plan would also include ${EL[sec].styles[0].toLowerCase()}.</p>`:""}<p class="small" style="margin-top:12px">A good start: two to three sessions a week.</p>`,
-  ()=>`<div class="breath"><h4 style="margin:0">${Y.breath.name}</h4><p style="margin:0;max-width:46ch">${Y.breath.how}</p>
+  "Superpowers":()=>`<h4>Your superpowers</h4>${L(E.pros)}<p class="small" style="margin-top:12px">Yoga doesn't change who you are. It helps you use these strengths without running yourself down.</p>`,
+  "Watch-outs":()=>`<h4>What to watch out for</h4>${L(E.cons)}<p class="small" style="margin-top:12px">When one element runs the show for too long, it tips out of balance. That's where the right practice helps.</p>`,
+  "Your yoga":()=>`<h4>Yoga that suits you</h4><p>${Y.why}</p>${L(E.styles)}${mixed?`<p class="small" style="margin-top:12px">With your strong ${EL[sec].name} side, your plan would also include ${EL[sec].styles[0].toLowerCase()}.</p>`:""}<p class="small" style="margin-top:12px">A good start: two to three sessions a week.</p>`,
+  "Breathe":()=>`<div class="breath"><h4 style="margin:0">${Y.breath.name}</h4><p style="margin:0;max-width:46ch">${Y.breath.how}</p>
    <div class="orb" id="orb" style="--c:${E.c};transition-duration:1s"><span id="orbT">Ready</span></div><p class="small" id="brRound" style="margin:0">&nbsp;</p>
    <button class="btn" id="brBtn">Start (6 rounds)</button></div>`,
-  ()=>`<h4>Try this: ${Y.pose.name}</h4><ol>${Y.pose.steps.map(x=>`<li>${x}</li>`).join("")}</ol><p class="small">${Y.pose.care} Stop if anything hurts.</p>`,
-  ()=>`<div class="story-card" style="--c:${E.c}"><div><div class="k">My yoga avatar is</div><h4>${E.avatar}</h4><div class="t">${E.joke}</div></div>${char(top)}<div class="f">Find yours with Yoga by Nats</div></div>
-   <p class="small" style="text-align:center;margin-top:10px">Screenshot this card for your story and tag a friend to see if you match.</p>
-   <div class="share" style="justify-content:center"><button class="btn" id="shareBtn">Copy my result to share</button></div><p class="small" id="shareMsg" style="text-align:center"></p>`
- ];
- return P[i]();
+  "Try a pose":()=>`<h4>Try this: ${Y.pose.name}</h4><ol>${Y.pose.steps.map(x=>`<li>${x}</li>`).join("")}</ol><p class="small">${Y.pose.care} Stop if anything hurts.</p>`,
+  "You + friend":()=>{const F=EL[FRIEND],same=FRIEND===top;return `<h4>${same?"Twins!":"You two, together"}</h4>
+   <div class="pair"><div>${char(top)}<b>You: ${E.avatar}</b></div><div>${char(FRIEND)}<b>Friend: ${F.avatar}</b></div></div>
+   <p>${same?`You're both ${E.name}. You'll understand each other instantly, and you can also push each other further into the same habits. Keep each other honest about ${NEEDS[top]}.`:`You bring ${GIVES[top]}; your friend brings ${GIVES[FRIEND]}. You can help them with ${NEEDS[FRIEND]}, and they can help you with ${NEEDS[top]}.`}</p>
+   <p><strong>Try together:</strong> back-to-back breathing. Sit back to back, close your eyes and feel each other's breath. Slowly match your rhythms for two minutes.</p>
+   <a class="btn" href="#book">Book a free duo session</a>`},
+  "Share":()=>`<div class="story-card" style="--c:${E.c}"><div><div class="k">My yoga avatar is</div><h4>${E.avatar}</h4><div class="t">${E.joke}</div></div>${char(top)}<div class="f">Find yours with Yoga by Nats</div></div>
+   <div class="share" style="justify-content:center"><button class="btn" id="dlBtn">Save card for my story</button><button class="btn ghost" id="shareBtn">Share my result</button></div>
+   <p class="small" style="text-align:center;margin-top:10px">Your link shows your avatar to friends. When they take the quiz, they'll see how you two match.</p><p class="small" id="shareMsg" style="text-align:center"></p>`
+ };
+ return P[TABS[i]]();
 }
 function showTab(i){
  stopBreath();tab=i;
@@ -541,20 +588,21 @@ function showResult(playNow){
  const top=ranked[0],sec=ranked[1],E=EL[top],Y=X[top];
  const mixed=Math.abs(s[top]-s[sec])<0.01;
  result={top,sec,s,mixed};
+ TABS=[...baseTabs,...(FRIEND?["You + friend"]:[]),"Share"];track("quiz-result-"+top);
  const box=$("qbox");box.classList.add("res");box.style.setProperty("--b1",Y.b1);box.style.setProperty("--b2",Y.b2);
  box.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="in">
   <div class="rhead"><div>
    <button class="sound" id="sound"><i></i><span>Play ambient sound</span></button>
-   <div class="qcount">Your yoga avatar</div><h3>${E.avatar}</h3><p class="mix" style="margin:0">${E.name} element${mixed?` + ${EL[sec].name}`:""}</p>
+   <div class="qcount">Your yoga avatar</div><h3 tabindex="-1">${E.avatar}</h3><p class="mix" style="margin:0">${E.name} element${mixed?` + ${EL[sec].name}`:""}</p>
    <p class="joke">"${E.joke}"</p><p style="margin-top:10px">${E.line}</p></div>
    <div class="badge">${char(top)}</div></div>
-  <div class="tabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t}</button>`).join("")}</div>
+  <div class="tabs" role="tablist" aria-label="Your result">${TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t}</button>`).join("")}</div>
   <div class="panel" id="panel" role="tabpanel"></div>
   <div class="pnav"><button class="btn ghost" id="pPrev">Back</button><button class="btn" id="pNext">Next</button></div>
-  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 20-minute consultation. Your avatar result comes with you.</p></div><a class="btn" href="#book" id="rBook">Book free session</a></div>
+  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 20-minute consultation. Your avatar result comes with you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book" id="rBook">Book free session</a>${CONFIG.calLink?`<a class="btn ghost" style="color:#14294b;border-color:#14294b" href="${esc(CONFIG.calLink)}">Pick a time</a>`:""}</div></div>
   <p class="small" style="margin-top:14px">A fun wellness and personality guide, not a medical assessment. <button class="restart-link" id="restart" style="color:#fff;text-decoration:underline">Retake the quiz</button></p>
  </div>`;
- showTab(0);startFx(top);
+ showTab(0);startFx(top);if(playNow)setTimeout(()=>box.querySelector("h3").focus({preventScroll:true}),50);
  if(playNow&&startMusic(top))setSound(true);
  $("avatarTag").textContent=`Your avatar: ${E.avatar} (${E.name}${mixed?" + "+EL[sec].name:""}). It will be included with your message.`;
 }
@@ -564,7 +612,7 @@ $("qbox").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.i!==undefined){const i=+b.dataset.i,a=ans[step]||[];ans[step]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();
   b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));$("next").disabled=!ans[step].length;return}
- if(b.id==="next"){if(!(ans[step]||[]).length)return;step++;save();if(step>=Q.length)showResult(true);else render();$("qbox").scrollIntoView({block:"start"});return}
+ if(b.id==="next"){if(!(ans[step]||[]).length)return;if(step===0)track("quiz-start");step++;save();if(step>=Q.length)showResult(true);else render();$("qbox").scrollIntoView({block:"start"});return}
  if(b.dataset.t!==undefined){showTab(+b.dataset.t);return}
  if(b.id==="pPrev"){showTab(Math.max(0,tab-1));return}
  if(b.id==="pNext"){if(tab<TABS.length-1)showTab(tab+1);else $("book").scrollIntoView({block:"start"});return}
@@ -572,8 +620,10 @@ $("qbox").addEventListener("click",e=>{
  if(b.id==="brBtn"){if(BR.running)stopBreath();else startBreath(result.top);return}
  if(b.id==="back"){step--;save();render()}
  if(b.id==="restart"){clearResult();ans=[];step=0;result=null;save();$("avatarTag").textContent="";render()}
- if(b.id==="shareBtn"&&result){const E=EL[result.top];const t=`My yoga avatar is ${E.avatar}: "${E.joke}" What's yours? Take the quiz with Yoga by Nats: ${location.href.split("#")[0]}`;
-  navigator.clipboard.writeText(t).then(()=>$("shareMsg").textContent="Copied. Paste it into your Instagram story or a chat.").catch(()=>$("shareMsg").textContent=t)}
+ if(b.id==="shareBtn"&&result){const E=EL[result.top],url=BASE+"a/"+result.top+"/",t=`I'm ${E.avatar}: "${E.joke}" Which yoga avatar are you? Let's see if we match:`;track("share-link");
+  if(navigator.share)navigator.share({title:"My yoga avatar",text:t,url}).catch(()=>{});
+  else navigator.clipboard.writeText(t+" "+url).then(()=>$("shareMsg").textContent="Link copied. Paste it into a chat or your Instagram story.").catch(()=>$("shareMsg").textContent=t+" "+url)}
+ if(b.id==="dlBtn"&&result){track("save-card");saveCard(result.top)}
 });
 render();
 
@@ -589,6 +639,42 @@ $("mgrid").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(c)
 // floating CTA
 const fl=$("float"),inView=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};addEventListener("scroll",()=>fl.classList.toggle("show",scrollY>700&&!inView($("book"))&&!inView($("avatar"))),{passive:true});
 
+// story card image (1080x1920)
+async function saveCard(k){
+ const E=EL[k],Y=X[k],c=document.createElement("canvas");c.width=1080;c.height=1920;const g=c.getContext("2d");
+ try{await Promise.all([document.fonts.load('600 120px "Cormorant Garamond"'),document.fonts.load('italic 500 60px "Cormorant Garamond"'),document.fonts.load('500 40px Jost')])}catch(e){}
+ const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,Y.b1);gr.addColorStop(1,Y.b2);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+ for(let i=0;i<140;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.25})`;g.beginPath();g.arc(Math.random()*1080,Math.random()*1920,1+Math.random()*4,0,7);g.fill()}
+ g.fillStyle="#fff";g.textAlign="center";
+ g.font='500 44px Jost, sans-serif';g.globalAlpha=.85;g.fillText("My yoga avatar is",540,250);g.globalAlpha=1;
+ const wrap=(t,y,lh,max)=>{const w=t.split(" ");let line="",lines=[];for(const x of w){const tt=line?line+" "+x:x;if(g.measureText(tt).width>max&&line){lines.push(line);line=x}else line=tt}lines.push(line);lines.forEach((l,i)=>g.fillText(l,540,y+i*lh));return y+lines.length*lh};
+ g.font='600 132px "Cormorant Garamond", Georgia, serif';let y=wrap(E.avatar.replace("‑","-"),400,130,920);
+ g.font='italic 500 62px "Cormorant Garamond", Georgia, serif';y=wrap(`"${E.joke}"`,y+30,74,900);
+ g.fillStyle="rgba(255,255,255,.14)";g.beginPath();g.arc(540,1180,330,0,7);g.fill();
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 120 120">${ART[k](E.c)}</svg>`;
+ const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+ try{await img.decode();g.drawImage(img,260,900,560,560)}catch(e){}
+ g.fillStyle="#fff";g.beginPath();g.roundRect(240,1620,600,110,55);g.fill();
+ g.fillStyle="#14294b";g.font='600 44px Jost, sans-serif';g.fillText("Find yours: Yoga by Nats",540,1690);
+ g.fillStyle="rgba(255,255,255,.8)";g.font='400 32px Jost, sans-serif';g.fillText(BASE.replace(/^https?:\/\//,"").replace(/\/$/,""),540,1800);
+ c.toBlob(async blob=>{if(!blob)return;const f=new File([blob],`yoga-avatar-${k}.png`,{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"My yoga avatar"});return}}catch(e){if(e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+  $("shareMsg").textContent="Saved. Post it to your story and tag a friend.";},"image/png");
+}
+
+// friend banner
+if(FRIEND){const F=EL[FRIEND];const fb=$("friend");fb.hidden=false;fb.innerHTML=`${char(FRIEND)}<p>A friend of yours is <strong>${F.avatar}</strong>. Take the quiz to find your avatar and see how you two match.</p>`;
+ if(fm)setTimeout(()=>$("avatar").scrollIntoView({block:"start"}),300)}
+
+// optional content: photo, testimonials, calendar, analytics
+if(CONFIG.photo){$("photo").src=CONFIG.photo;$("photo").hidden=false}
+if(CONFIG.testimonials.length){$("words").hidden=false;$("wgrid").innerHTML=CONFIG.testimonials.map(t=>`<blockquote><p>"${esc(t.quote)}"</p><cite>${esc(t.name)}${t.detail?", "+esc(t.detail):""}</cite></blockquote>`).join("")}
+if(CONFIG.calLink){$("calWrap").hidden=false;$("calBtn").href=CONFIG.calLink;$("calBtn").addEventListener("click",()=>track("calendar-click"))}
+if(CONFIG.goatcounter){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${CONFIG.goatcounter}.goatcounter.com/count`;document.body.appendChild(sc)}
+if(CONFIG.sheetUrl)$("planRow").hidden=false;
+$("yr").textContent=new Date().getFullYear();
+
 // contact links
 const soc=[];
 if(CONFIG.whatsapp)soc.push(`<a href="https://wa.me/${esc(CONFIG.whatsapp)}">WhatsApp +${esc(CONFIG.whatsapp)}</a>`);
@@ -596,22 +682,30 @@ if(CONFIG.instagram)soc.push(`<a href="https://instagram.com/${esc(CONFIG.instag
 if(CONFIG.email)soc.push(`<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
 $("soc").innerHTML=soc.join("");
 
-// lead form → WhatsApp message
+// lead form → Google Sheet (+ 7-day plan email) and/or WhatsApp
 let lastUrl="",lastMsg="";
 $("lead").addEventListener("submit",e=>{
  e.preventDefault();
  const v=id=>$(id).value.trim();
- const name=v("fName"),phone=v("fPhone"),email=v("fEmail");
- if(!name){$("fErr").textContent="Please add your name.";return}
- if(!phone&&!email){$("fErr").textContent="Please add a WhatsApp number or an email so I can reach you.";return}
- if(email&&!/^\S+@\S+\.\S+$/.test(email)){$("fErr").textContent="That email doesn't look right.";return}
+ const name=v("fName"),phone=v("fPhone"),email=v("fEmail"),wantPlan=CONFIG.sheetUrl&&$("fPlan").checked;
+ if(!name){$("fErr").textContent="Please add your name.";$("fName").focus();return}
+ if(!phone&&!email){$("fErr").textContent="Please add a WhatsApp number or an email so Nats can reach you.";$("fPhone").focus();return}
+ if(email&&!/^\S+@\S+\.\S+$/.test(email)){$("fErr").textContent="That email doesn't look right.";$("fEmail").focus();return}
+ if(wantPlan&&!email){$("fErr").textContent="Add your email to receive your 7-day plan, or untick that box.";$("fEmail").focus();return}
  $("fErr").textContent="";
  let av="Not taken yet";
  if(result){const E=EL[result.top];av=`${E.avatar} - ${E.name}${result.mixed?" + "+EL[result.sec].name:""} (`+ORDER.map(k=>`${EL[k].name} ${Math.round(result.s[k]/Q.length*100)}%`).join(", ")+")"}
- lastMsg=`Hi Nats! I'd like to connect about yoga.\n\nName: ${name}\nWhatsApp: ${phone||"-"}\nEmail: ${email||"-"}\nInterested in: ${v("fWant")}\nFree session: ${$("fFree").checked?"Yes":"Not now"}\nYoga avatar: ${av}\nNotes: ${v("fNote")||"-"}`;
- lastUrl=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lastMsg)}`;
- $("waAgain").href=lastUrl;$("done").style.display="block";
- const w=window.open(lastUrl,"_blank");if(!w)location.href=lastUrl;
+ const lead={name,phone,email,interest:v("fWant"),freeSession:$("fFree").checked,avatar:result?result.top:"",avatarText:av,friend:FRIEND||"",notes:v("fNote"),wantPlan:!!wantPlan,page:BASE};
+ track("lead-submit");
+ if(CONFIG.sheetUrl)fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead)}).catch(()=>{});
+ lastMsg=`Hi Nats! I'd like to connect about yoga.\n\nName: ${name}\nWhatsApp: ${phone||"-"}\nEmail: ${email||"-"}\nInterested in: ${lead.interest}\nFree session: ${lead.freeSession?"Yes":"Not now"}\nYoga avatar: ${av}\nNotes: ${lead.notes||"-"}`;
+ $("done").style.display="block";
+ $("doneMail").textContent=wantPlan?" Your 7-day starter plan is on its way to your inbox (check spam too).":"";
+ if(CONFIG.whatsapp){
+  lastUrl=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lastMsg)}`;$("waAgain").href=lastUrl;$("doneWa").hidden=false;$("doneT").textContent="Almost there.";
+  const w=window.open(lastUrl,"_blank");if(!w)location.href=lastUrl;
+ }else if(CONFIG.sheetUrl){$("doneWa").hidden=true;$("doneT").textContent="Thank you! Nats will get in touch within a day."}
+ else{$("doneT").textContent="One last step.";$("doneWa").hidden=false;$("waAgain").hidden=true;$("waOr").hidden=true;$("waTxt").textContent="Copy your message and send it to Nats on WhatsApp or Instagram. ";$("copyMsg").textContent="Copy message"}
 });
 $("copyMsg").addEventListener("click",()=>{navigator.clipboard.writeText(lastMsg).then(()=>$("copyMsg").textContent="Copied").catch(()=>{})});
 }

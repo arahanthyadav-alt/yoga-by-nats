@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arahanthyadav-alt.github.io/yoga-by-nats/sitemap.xml
