@@ -9,7 +9,7 @@
  * Setup (about 5 minutes) — see SETUP.md for the step-by-step.
  */
 
-const NATS_EMAIL = "";            // where new-lead notifications go, e.g. "hello@yogabynats.com"
+const NATS_EMAIL = "yogabynats@gmail.com";          // where new-lead notifications go, e.g. "hello@yogabynats.com"
 const WEBSITE = "https://arahanthyadav-alt.github.io/yoga-by-nats/";
 const WHATSAPP = "919922009105";            // optional, e.g. "919876543210" — shown in the plan email
 
