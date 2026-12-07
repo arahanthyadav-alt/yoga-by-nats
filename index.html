@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga by Nats</title>
-<meta name="description" content="Yoga for your nervous system, not just your hamstrings. Take the free Know Your Yoga Avatar quiz and book a free consultation with Natasha in Bengaluru or online.">
+<meta name="description" content="Yoga with Natasha in Bengaluru and online. Slow, steady, strong classes for calmer nerves and a happier body. Take the 2-minute avatar quiz or book a free chat.">
 <link rel="canonical" href="https://arahanthyadav-alt.github.io/yoga-by-nats/">
-<meta name="theme-color" content="#14294b">
+<meta name="theme-color" content="#f7f2ea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yoga by Nats">
 <meta property="og:title" content="What's your yoga avatar? | Yoga by Nats">
@@ -19,14 +19,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Yoga by Nats","description":"Yoga classes focused on nervous system regulation and balancing strength with flexibility. 1:1, small group and online.","url":"https://arahanthyadav-alt.github.io/yoga-by-nats/","image":"https://arahanthyadav-alt.github.io/yoga-by-nats/og/og-main.jpg","areaServed":"Bengaluru"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
 <style>
-/* VOICE: calm, warm, personal; a teacher speaking to one person.
-   IDEA: a quiet studio card from the logo's world: one fine navy line, a circle, breath.
-   PICTURE: the logo inside a slow ring of the five elements.
-   COLOUR and TYPE: logo navy leads, mist blue fields, lavender accent; Cormorant Garamond + Jost.
-   LAYOUT: centred hero, then story, quiz as the heart of the page, booking, footer. */
-:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#0d1a30);--ink:light-dark(#14294b,#ece9f6);--soft:light-dark(#4a5a75,#b9bfd3);--mist:light-dark(#e8eef6,#13244079);--card:light-dark(#ffffff,#152a4a);--line:light-dark(#d5dceb,#2a3f63);--acc:light-dark(#6d5fb3,#b3a8ec);--accInk:light-dark(#fff,#0d1a30);--earth:#9a7b4f;--water:#3d7ea6;--fire:#d0603e;--air:#5fa8c2;--space:#7b68b8}
+/* VOICE: Natasha talking to one person, plain and warm, first person.
+   IDEA: a teacher's notebook: warm paper, a taped polaroid, handwritten notes in the margin.
+   PICTURE: her own intro video as a polaroid at the top; the avatar ring further down.
+   COLOUR and TYPE: logo navy on warm paper, sand fields, a clay accent for handwriting; Cormorant + Jost + Caveat.
+   LAYOUT: hello, her story, how she teaches, stress explainer, avatars and quiz, classes, first call, booking. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#121a2b);--ink:light-dark(#1c2c4c,#efe8dc);--soft:light-dark(#5a5f6e,#bcb5a9);--mist:light-dark(#efe6d7,#182238);--card:light-dark(#fffcf6,#1b263c);--line:light-dark(#e0d5c3,#2c3850);--acc:light-dark(#b5684a,#e3a283);--accInk:light-dark(#fff,#121a2b);--earth:#9a7b4f;--water:#3d7ea6;--fire:#d0603e;--air:#5fa8c2;--space:#7b68b8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}img{max-width:100%;height:auto}
@@ -46,173 +46,166 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){body::before{mix-blend-mode:screen;opacity:.04}}
+.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:600;color:var(--acc);font-size:24px;line-height:1.1}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px "Cormorant Garamond",serif;white-space:nowrap}
 .brand img{height:34px;width:auto}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.links a{text-decoration:none;font-size:15px;color:var(--soft)}.links a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
 </style>
-<style>.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}.skip:focus{top:12px}</style>
 <a class="skip" href="#avatar">Skip to the avatar quiz</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top"><img class="lt" src="mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
-  <div class="links"><a href="#meet-nats">Meet Natasha</a><a href="#story">My story</a><a href="#science">Why yoga</a><a href="#meet">Avatars</a><a href="#avatar">Take the quiz</a><a href="#classes">Classes</a></div>
-  <a class="btn" href="#book">Free session</a>
+  <div class="links"><a href="#story">About me</a><a href="#approach">How I teach</a><a href="#meet">Avatars</a><a href="#avatar">The quiz</a><a href="#classes">Classes</a></div>
+  <a class="btn" href="#book">Free chat</a>
 </div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(32px,5vw,64px)}
-.hero h1{font-size:clamp(42px,6vw,68px);margin-bottom:.3em}
-.hero .lead{font-size:19px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(46px,6.4vw,76px);margin-bottom:.35em}
+.hero h1 .u{position:relative;white-space:nowrap}.hero h1 .u svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.32em;overflow:visible}
+.hero .lead{font-size:19px}.hero .aside{color:var(--soft);font-size:16px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;border-radius:50%;background:radial-gradient(circle closest-side,var(--card) 0 63%,var(--mist) 64% 100%)}
-.orbit .logo{position:absolute;left:50%;top:50%;width:41%;transform:translate(-50%,-50%)}
-.ring{position:absolute;inset:0;animation:spin 90s linear infinite}
-.ring span{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 6px 18px #14294b22;display:grid;place-items:center}
-.ring span b{display:block;width:74%;height:74%;animation:spin 90s linear infinite reverse}.ring svg{width:100%;height:100%;display:block}
-@keyframes spin{to{transform:rotate(360deg)}}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta{justify-content:center}.orbit{max-width:360px;order:-1}}
+.polaroid{position:relative;background:#fffdf8;padding:12px 12px 56px;border-radius:4px;transform:rotate(1.6deg);box-shadow:0 1px 2px #0002,0 18px 40px -12px #1c2c4c40;max-width:560px;justify-self:center;width:100%}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(-3deg);background:#e9dcc2cc;box-shadow:0 1px 2px #0001}
+.polaroid .cap{position:absolute;left:18px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:center;color:#1c2c4c}
+.polaroid .cap .hand{color:#1c2c4c;font-size:26px}
+.vid{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1c2c4c;border-radius:2px}
+.vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid .play{position:relative;width:74px;height:74px;border-radius:50%;background:#fffdf8ee;display:grid;place-items:center;box-shadow:0 8px 30px #0005;transition:transform .2s}
+.vid button:hover .play,.vid button:focus-visible .play{transform:scale(1.08)}.vid button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.vid .play::after{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #1c2c4c}
+.note-arrow{position:absolute;right:-6px;top:-62px;display:flex;align-items:flex-end;gap:4px;transform:rotate(4deg)}
+.note-arrow svg{width:46px;height:46px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.polaroid{transform:rotate(1deg);margin-top:40px}.note-arrow{right:10px}}
 </style>
 <header class="band" id="top"><div class="wrap hero">
   <div>
-    <h1>Yoga for your nervous system, not just your hamstrings</h1>
-    <p class="lead">I'm Natasha. I teach yoga that balances strength with flexibility and helps your body feel safe, steady and calm. Start by finding your yoga avatar: ten questions, two minutes.</p>
-    <div class="cta"><a class="btn" href="#avatar">Find my avatar</a><a class="btn ghost" href="#book">Book a free session</a></div>
-    <p class="note">1:1, small group and online classes</p>
+    <h1>Hi, I'm <span class="u">Natasha.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 40 5, 90 4, 130 9 S 185 15, 197 7" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+    <p class="lead">I teach yoga in Bengaluru and online. My classes are slow, steady and strong. Less about touching your toes, more about feeling calm and at home in your own body.</p>
+    <p class="aside">I've been practising for over eight years, and I live with PCOS, so I know what it's like when your body doesn't always cooperate.</p>
+    <div class="cta"><a class="btn" href="#book">Book a free chat</a><a class="btn ghost" href="#avatar">Take the 2-minute quiz</a></div>
   </div>
-  <div class="orbit" aria-hidden="true">
-    <img class="logo lt" src="logo-navy.webp" alt="Yoga by Nats logo" width="423" height="480" fetchpriority="high"><img class="logo dk" src="logo-light.webp" alt="" width="423" height="480">
-    <div class="ring" id="ring"></div>
+  <div class="polaroid" id="meet-nats">
+    <div class="note-arrow hand" aria-hidden="true">that's me!<svg viewBox="0 0 50 50"><path d="M6 6 C 14 22, 22 32, 40 40 M40 40 l-11 1 M40 40 l-3 -10" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+    <div class="vid" id="vid"><button id="vidBtn" aria-label="Play Natasha's introduction video"><img src="https://i.ytimg.com/vi/fw6JSlnquLw/hqdefault.jpg" alt="" width="480" height="360" onerror="this.remove()"><span class="play"></span></button></div>
+    <div class="cap"><span class="hand">a quick hello from me</span><span style="font-size:13px;opacity:.7">1 min</span></div>
   </div>
 </div></header>
 
 <style>
-.meet .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.vid{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 20px 50px #14294b30}
-.vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
-.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.vid .play{position:relative;width:78px;height:78px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 8px 30px #0005;transition:transform .2s}
-.vid button:hover .play,.vid button:focus-visible .play{transform:scale(1.08)}.vid button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-.vid .play::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #14294b}
-@media(max-width:760px){.meet .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band meet" id="meet-nats"><div class="wrap">
-  <div class="vid" id="vid"><button id="vidBtn" aria-label="Play Natasha's introduction video"><img src="https://i.ytimg.com/vi/fw6JSlnquLw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.remove()"><span class="play"></span></button></div>
-  <div>
-    <h2>Say hello to Natasha</h2>
-    <p>Before you book, see who you'll be practising with. A short introduction to Natasha and how she teaches.</p>
-    <div class="cta"><a class="btn" href="#book">Book a free session</a><a class="btn ghost" href="#avatar">Find my avatar</a></div>
-  </div>
-</div></section>
-
-<style>
 .story{background:var(--mist)}
-.story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px)}
-.facts{display:grid;gap:14px;align-content:start}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.fact strong{display:block;font:600 34px/1 "Cormorant Garamond",serif;margin-bottom:6px}
-.fact span{color:var(--soft);font-size:15px}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:start}
+.letter p{font-size:18px}
+.sign{font-size:40px;margin-top:6px;transform:rotate(-3deg);display:inline-block}
+.side{display:grid;gap:18px;align-content:start}
+.side .scrap{background:var(--card);padding:22px 24px;border-radius:6px;box-shadow:0 1px 2px #0001;transform:rotate(-1deg)}
+.side .scrap:nth-child(odd){transform:rotate(.8deg)}
+.side .scrap p{margin:0;font-size:16px;color:var(--soft)}.side .scrap .hand{display:block;margin-bottom:6px;font-size:26px}
 @media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band story" id="story"><div class="wrap">
-  <div>
-    <h2>I came to yoga as a student who needed it</h2>
-    <p>For more than eight years yoga has been my own daily practice, long before I thought of teaching it. Those years taught me how a practice feels when life is easy, when it is hard, and when your own body isn't cooperating.</p>
-    <p>I live with PCOS. Yoga hasn't been a quick fix, but it has been one of my steadiest supports: a way to slow down, listen to my body and manage stress in a way I can actually feel, in my energy, my mood and how I relate to my own body.</p>
-    <p>If you are on a similar journey with hormonal health, you are welcome here. Yoga works alongside medical care, never instead of it, and I always encourage students to keep their doctor in the loop.</p>
+  <div class="letter">
+    <h2>A bit about me</h2>
+    <p>I didn't start yoga to become a teacher. I started because I needed it.</p>
+    <p>I've practised on my own for over eight years now. Some days that meant a full practice. Some days it was ten minutes of breathing on the floor. Both counted.</p>
+    <p>I also have PCOS. Yoga hasn't fixed it, and I'm not going to pretend it does. What it has given me is a way to slow down, notice what my body is telling me, and handle stress better. I feel the difference in my energy and my mood.</p>
+    <p>So if you've got your own stuff going on, with your hormones, your back, your sleep or just life, you're in the right place. Yoga sits alongside your doctor's advice, never instead of it.</p>
+    <span class="hand sign">Natasha</span>
   </div>
-  <div class="facts"><img id="photo" hidden alt="Natasha practising yoga" style="width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover" loading="lazy">
-    <div class="fact"><strong>8+ years</strong><span>of personal, daily self-practice</span></div>
-    <div class="fact"><strong>PCOS</strong><span>lived experience, so women's hormonal health is close to my heart</span></div>
-    <div class="fact"><strong>Strength + softness</strong><span>every class builds both, at your pace</span></div>
+  <div class="side">
+    <img id="photo" hidden alt="Natasha practising yoga" style="width:100%;border-radius:6px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 1px 2px #0002" loading="lazy">
+    <div class="scrap"><span class="hand">what I care about</span><p>Women's hormonal health, nervous, busy minds, and bodies that have been told they're "not flexible enough".</p></div>
+    <div class="scrap"><span class="hand">what I'm not</span><p>A drill sergeant. Nobody gets pushed into a pose in my class.</p></div>
   </div>
 </div></section>
 
 <style>
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.pillar{border-top:1.5px solid var(--ink);padding-top:18px}
-.pillar p{color:var(--soft);font-size:16px}
-@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+#approach .wrap{max-width:760px}
+#approach p{font-size:18px}
+#approach .pull{font:italic 500 clamp(26px,3vw,32px)/1.25 "Cormorant Garamond",serif;border-left:3px solid var(--acc);padding-left:20px;margin:28px 0}
 </style>
 <section class="band" id="approach"><div class="wrap">
-  <h2>Yoga isn't about how far you can stretch</h2>
-  <p>It is often sold as flexibility: deeper folds, bendier poses. I see it differently. Being flexible all the time isn't the goal; a healthy body needs a balance of flexibility and strength.</p>
-  <div class="pillars">
-    <div class="pillar"><h3>Strength with flexibility</h3><p>Enough mobility to move freely, and enough stability to protect those movements. Too much of one without the other is where strain and injury creep in.</p></div>
-    <div class="pillar"><h3>A regulated nervous system</h3><p>Breath, pace and stillness teach your body to shift out of constant stress and into a state where it can rest, repair and respond rather than react.</p></div>
-    <div class="pillar"><h3>A plan for your nature</h3><p>No two bodies or minds are alike. Your yoga avatar tells me what you need more of, and what to ease off, so your plan fits you.</p></div>
-  </div>
+  <h2>How I teach</h2>
+  <p>Being super flexible isn't the goal. I'd much rather you're strong enough to hold yourself up and flexible enough to move freely. Too much of one without the other is usually where people get hurt.</p>
+  <p class="pull">For me, yoga is mostly about your nervous system.</p>
+  <p>Slow breathing and steady movement help your body come out of "always on" mode. That's usually what people notice first: they sleep a bit better and their head feels quieter.</p>
+  <p>And everyone's different. That's why I made the avatar quiz further down, so I get a rough idea of what you need before we've even met.</p>
 </div></section>
 
 <style>
+.science{background:var(--mist)}
 .science .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .mode{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .mode button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}
 .mode button.on{background:var(--ink);color:var(--bg)}
-.body{border-radius:22px;padding:8px 22px;background:var(--card);border:1px solid var(--line);transition:background .5s}
-.body.stress{background:color-mix(in srgb,#d0603e 10%,var(--card))}.body.rest{background:color-mix(in srgb,#3d7ea6 10%,var(--card))}
+.body{border-radius:8px;padding:6px 22px;background:var(--card);transition:background .5s}
+.body.stress{background:color-mix(in srgb,#c8643f 9%,var(--card))}.body.rest{background:color-mix(in srgb,#4a7f9c 9%,var(--card))}
 .brow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.brow:last-child{border:0}
-.brow b{font-weight:600}.brow span{color:var(--soft);transition:opacity .3s}
-.science .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;align-items:start}
-.how div{border-top:1.5px solid var(--ink);padding-top:14px}.how p{color:var(--soft);font-size:16px;margin:0}
-@media(max-width:820px){.science .wrap,.science .how{grid-template-columns:1fr}.brow{grid-template-columns:90px minmax(0,1fr)}}
+.brow b{font-weight:600}.brow span{color:var(--soft)}
+@media(max-width:820px){.science .wrap{grid-template-columns:1fr}.brow{grid-template-columns:90px minmax(0,1fr)}}
 </style>
 <section class="band science" id="science"><div class="wrap">
   <div>
-    <h2>What yoga actually does inside you</h2>
-    <p>Your nervous system runs on two main gears. One is for stress: fight, flight, get things done. The other is for rest and repair. Modern life keeps many of us stuck in the first gear, and the body feels it.</p>
-    <p>Tap between the two modes to see what changes in your body.</p>
-    <div class="mode" role="tablist"><button id="mStress" class="on">Stress mode</button><button id="mRest">Rest and repair mode</button></div>
+    <h2>What stress does to your body</h2>
+    <p>Your body basically has two settings. One is for stress: get things done, stay alert. The other is for resting and repairing. A lot of us are stuck in the first one most of the day.</p>
+    <p>Tap between them and see what changes.</p>
+    <div class="mode" role="tablist"><button id="mStress" class="on">Stressed</button><button id="mRest">Rested</button></div>
+    <p style="color:var(--soft);font-size:16px">This is really what my classes are built around. Long, slow breaths out tell your body it's safe. Moving mindfully lets go of tension you didn't know you were holding. And holding poses builds the strength that keeps your back and joints happy as you get older.</p>
   </div>
   <div class="body stress" id="bodyBox" aria-live="polite"></div>
-</div>
-<div class="wrap how">
-  <div><h3>Long exhales signal safety</h3><p>Slow breathing, especially a longer out-breath, is one of the quickest ways to nudge your body from stress mode towards rest mode.</p></div>
-  <div><h3>Movement releases held tension</h3><p>Stress lives in tight shoulders, a clenched jaw and shallow breath. Mindful movement helps your body let go of what it's been bracing for.</p></div>
-  <div><h3>Strength builds resilience</h3><p>Holding poses builds muscle and stability, which supports your joints, posture, balance and metabolism as you age.</p></div>
 </div></section>
 
 <style>
-.myths{background:var(--mist)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px}
-.mcard{perspective:900px;min-height:210px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
-.mcard .in{position:relative;width:100%;height:100%;min-height:210px;transition:transform .6s;transform-style:preserve-3d}
-.mcard.flip .in{transform:rotateY(180deg)}
-.mcard .f,.mcard .bk{position:absolute;inset:0;border-radius:20px;padding:22px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.mcard .f{background:var(--card);border:1px solid var(--line)}.mcard .bk{background:var(--ink);color:var(--bg);transform:rotateY(180deg)}
-.mcard .f b{font:600 24px/1.15 "Cormorant Garamond",serif}.mcard small{font-size:13px;color:var(--soft)}.mcard .bk p{margin:0;font-size:16px}
+.said-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 40px;margin-top:22px}
+.said .q{font:italic 500 25px/1.25 "Cormorant Garamond",serif;margin:0 0 8px}
+.said p{margin:0;color:var(--soft);font-size:16px}
 </style>
-<section class="band myths" id="myths"><div class="wrap">
-  <h2>Five yoga myths, flipped</h2>
-  <p>Tap a card to flip it.</p>
-  <div class="mgrid" id="mgrid"></div>
+<section class="band" id="myths"><div class="wrap">
+  <h2>Things people tell me before their first class</h2>
+  <div class="said-list" id="mgrid"></div>
 </div></section>
 
 <style>
 .gallery{background:var(--mist)}
-.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
-.av{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px 20px;text-align:center;transition:transform .25s,border-color .25s}
-.av:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--c)}
-.av svg{width:96px;height:96px;display:block;margin:0 auto 8px}
-.av h3{font-size:22px;margin:0}.av .el{font-size:13px;color:var(--c);font-weight:600;margin:2px 0 8px}.av p{font-size:15px;color:var(--soft);margin:0 auto}
-@media(max-width:980px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .av:last-child{grid-column:1/-1;max-width:calc(50% - 7px);justify-self:center;width:100%}.av svg{width:76px;height:76px}}
+.gallery .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.orbit{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center;border-radius:50%;background:radial-gradient(circle closest-side,var(--card) 0 63%,color-mix(in srgb,var(--card) 45%,var(--mist)) 64% 100%)}
+.orbit .logo{position:absolute;left:50%;top:50%;width:41%;transform:translate(-50%,-50%)}
+.ring{position:absolute;inset:0;animation:spin 90s linear infinite}
+.ring span{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 4px 12px #1c2c4c1a;display:grid;place-items:center}
+.ring span b{display:block;width:74%;height:74%;animation:spin 90s linear infinite reverse}.ring svg{width:100%;height:100%;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gal{display:grid;gap:0;margin-top:14px}
+.av{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.av:last-child{border:0}.av svg{width:56px;height:56px;transition:transform .25s}.av:hover svg{transform:rotate(-8deg) scale(1.06)}
+.av h3{font-size:22px;margin:0}.av p{font-size:15px;color:var(--soft);margin:0}.av .el{color:var(--c);font-weight:600}
+@media(max-width:820px){.gallery .wrap{grid-template-columns:1fr}.orbit{max-width:340px}}
 </style>
 <section class="band gallery" id="meet"><div class="wrap">
-  <h2>Meet the five yoga avatars</h2>
-  <p>Every one of us carries all five elements; one usually runs the show. Which one is running yours?</p>
-  <div class="gal" id="gal"></div>
-  <div class="cta"><a class="btn" href="#avatar">Find out which one I am</a></div>
+  <div class="orbit" aria-hidden="true">
+    <img class="logo lt" src="logo-navy.webp" alt="" width="423" height="480"><img class="logo dk" src="logo-light.webp" alt="" width="423" height="480">
+    <div class="ring" id="ring"></div>
+  </div>
+  <div>
+    <h2>Meet the five avatars</h2>
+    <p>Yoga talks about five elements in all of us: earth, water, fire, air and space. I turned them into little characters to make them easier to remember. Most people have a bit of all five, but one usually shows up the most.</p>
+    <div class="gal" id="gal"></div>
+    <p class="hand" style="margin-top:14px">which one sounds like you?</p>
+  </div>
 </div></section>
 
 <style>
-.quiz{background:light-dark(#14294b,#081325);color:#fff}
+.quiz{background:light-dark(#1c2c4c,#0b1222);color:#fff}
 .friend{display:flex;gap:16px;align-items:center;background:#ffffff14;border:1px solid #ffffff33;border-radius:20px;padding:14px 18px;margin-top:22px;max-width:860px}.friend svg{width:64px;height:64px;flex:none}.friend p{margin:0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px;text-align:center}.pair svg{width:90px;height:90px}.pair b{display:block;font:600 20px "Cormorant Garamond",serif}
 .quiz h2,.quiz p{color:#fff}.quiz .qbox p{color:var(--ink)}.quiz .qbox .small,.quiz .qbox .mix{color:var(--soft)}.quiz .sub{opacity:.85}
-.qbox{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,4vw,44px);margin-top:26px;max-width:860px}
+.qbox{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(22px,4vw,44px);margin-top:26px;max-width:860px}
 .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
 .qcount{font-size:14px;color:var(--soft);margin-bottom:6px}
 .qtext{font:600 clamp(26px,3.4vw,34px)/1.15 "Cormorant Garamond",serif;margin-bottom:18px}
@@ -254,82 +247,85 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:700px){.rhead{grid-template-columns:1fr;text-align:center}.rhead .badge{width:150px;height:150px;margin:0 auto;order:-1}.rcta{grid-template-columns:1fr;text-align:center}.rbtns{justify-content:center}}
 </style>
 <section class="band quiz" id="avatar"><div class="wrap">
-  <h2>Know your yoga avatar</h2>
-  <p class="sub">Yoga traditions describe five elements in all of us: Earth, Water, Fire, Air and Space. One usually leads. Answer honestly, picking what feels like you most of the time, and see which element you are, your strengths, what to watch for, and the yoga styles that suit you.</p>
+  <h2>Which one are you?</h2>
+  <p class="sub">Ten quick questions. Pick whatever sounds like you, and more than one answer is fine. At the end you'll see your avatar, what you're good at, what trips you up, and the kind of yoga I'd suggest for you.</p>
   <div class="friend" id="friend" hidden></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
 </div></section>
 
 <style>
-.classes .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
-.cls{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
-.cls p{color:var(--soft);font-size:16px;margin:0}
+.classes .wrap{max-width:900px}
+.rows{margin:22px 0 10px;border-top:1px solid var(--line)}
+.rowi{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rowi h3{margin:0;font-size:25px}.rowi p{margin:0;color:var(--soft)}
+@media(max-width:640px){.rowi{grid-template-columns:1fr;gap:4px}}
 </style>
 <section class="band classes" id="classes"><div class="wrap">
-  <h2>Ways to practise with me</h2>
-  <p>Every plan starts from your avatar and your health history. Pricing and timings are shared on your free consultation.</p>
-  <div class="grid">
-    <div class="cls"><h3>1:1 sessions</h3><p>A practice built around your body, your element and your goals, at home or online.</p></div>
-    <div class="cls"><h3>Small groups</h3><p>Steady, unhurried classes in a small circle so you still get personal attention.</p></div>
-    <div class="cls"><h3>Online classes</h3><p>Live sessions you can join from anywhere, with the same focus on breath and alignment.</p></div>
-    <div class="cls"><h3>Hormonal balance</h3><p>Gentle, strength-aware sessions for women navigating PCOS and hormonal health.</p></div>
+  <h2>How we can work together</h2>
+  <div class="rows">
+    <div class="rowi"><h3>One-on-one</h3><p>Just you and me, at your place or online. Best if you have an injury or PCOS, or you simply want a plan that's completely yours.</p></div>
+    <div class="rowi"><h3>Small groups</h3><p>A few people, nothing rushed, so I can still keep an eye on everyone.</p></div>
+    <div class="rowi"><h3>Online</h3><p>Live on video, so I can see you and help you adjust. Works from anywhere.</p></div>
+    <div class="rowi"><h3>Hormonal balance</h3><p>Gentle, strength-focused sessions for women dealing with PCOS. This one's close to my heart.</p></div>
   </div>
-  <div class="cta"><a class="btn" href="#book">Book a free 1:1 consultation</a><a class="btn ghost" href="#avatar">Take the avatar quiz first</a></div>
+  <p style="color:var(--soft)">Prices and timings depend on what you need, so I share them on our first call.</p>
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 40px;padding:0;list-style:none}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.steps b{display:block;font:600 22px/1.15 "Cormorant Garamond",serif;margin-bottom:6px}.steps span{color:var(--soft);font-size:15px}
+#first{background:var(--mist)}
+#first .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{margin:18px 0 0;padding-left:22px}.steps li{margin-bottom:14px;padding-left:6px}.steps li::marker{font:600 20px "Cormorant Garamond",serif;color:var(--acc)}
 details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:500;list-style:none}
-summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--soft)}details[open] summary::after{content:"–"}
-details p{color:var(--soft);margin:0 0 14px}.faq{max-width:820px}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--soft);padding-left:12px}details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:0 0 14px}
+@media(max-width:820px){#first .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band" id="first"><div class="wrap">
-  <h2>Your free consultation, step by step</h2>
-  <p>Fifteen relaxed minutes, online or in person. No pressure and no obligation.</p>
-  <ol class="steps">
-    <li><b>We talk</b><span>Your health history, lifestyle, injuries and what you want from yoga.</span></li>
-    <li><b>We read your avatar</b><span>What your element says about how you move, rest and handle stress.</span></li>
-    <li><b>We breathe together</b><span>A short, guided practice so you feel the difference straight away.</span></li>
-    <li><b>You get a plan</b><span>The style, pace and frequency that suit you, and the class format that fits.</span></li>
-  </ol>
-  <div class="faq">
-    <h3>Good to know</h3>
-    <details><summary>I've never done yoga. Is that okay?</summary><p>Completely. Every plan starts from where you are today. Beginners often progress fastest because there are no habits to unlearn.</p></details>
-    <details><summary>How often should I practise?</summary><p>Two to three sessions a week is a good start for most people. Consistency matters far more than long sessions.</p></details>
-    <details><summary>I have PCOS, back pain or another health condition. Can I join?</summary><p>Usually yes, with adjustments. Tell me about it in the consultation and keep your doctor in the loop. Yoga supports medical care, it doesn't replace it.</p></details>
-    <details><summary>I'm pregnant or recently gave birth.</summary><p>Please check with your doctor first, then let me know. Many poses and breathing practices need changing during and after pregnancy.</p></details>
-    <details><summary>What do I need?</summary><p>A mat (a towel or rug works to start), comfortable clothes, and about two hours since your last big meal.</p></details>
-    <details><summary>Online or in person?</summary><p>Both work well. Online classes are live, so I can still see you and adjust your practice.</p></details>
+  <div>
+    <h2>What happens on our first call</h2>
+    <p>It's 15 minutes, on video or in person, and there's no pressure to sign up for anything.</p>
+    <ol class="steps">
+      <li>You tell me about you: your body, any injuries or health things, and why you're thinking about yoga.</li>
+      <li>If you've done the quiz, we look at your avatar together.</li>
+      <li>We do a few minutes of breathing, so you get a feel for how I teach.</li>
+      <li>I tell you what I think would suit you: the style, how often, and which format.</li>
+    </ol>
   </div>
-  <div class="cta"><a class="btn" href="#book">Book my free consultation</a></div>
+  <div class="faq">
+    <h3>Questions I get asked a lot</h3>
+    <details><summary>I've never done yoga. Is that okay?</summary><p>Of course. We start from wherever you are today. Honestly, beginners are often the easiest to teach.</p></details>
+    <details><summary>How often should I practise?</summary><p>Two or three times a week is a good start. Doing a little regularly beats doing a lot once in a while.</p></details>
+    <details><summary>I have PCOS, back pain or another health condition.</summary><p>Usually that's fine, we just adjust things. Tell me about it on our call, and keep your doctor in the loop too.</p></details>
+    <details><summary>I'm pregnant or I've just had a baby.</summary><p>Please check with your doctor first, then let me know. A lot of poses and breathing need changing during and after pregnancy.</p></details>
+    <details><summary>What do I need?</summary><p>A mat (a towel or rug is fine to start), comfortable clothes, and an empty-ish stomach, about two hours after a big meal.</p></details>
+    <details><summary>Online or in person?</summary><p>Both work. Online classes are live, so I can still see you and correct you.</p></details>
+  </div>
 </div></section>
 
-<style>.words .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.words blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.words blockquote p{font:italic 500 21px/1.35 "Cormorant Garamond",serif}.words cite{font-style:normal;color:var(--soft);font-size:14px}</style>
-<section class="band words" id="words" hidden><div class="wrap"><h2>What students say</h2><div class="grid" id="wgrid"></div></div></section>
+<style>.words .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.words blockquote{margin:0;background:var(--card);border-radius:6px;padding:22px}.words blockquote p{font:italic 500 21px/1.35 "Cormorant Garamond",serif}.words cite{font-style:normal;color:var(--soft);font-size:14px}</style>
+<section class="band words" id="words" hidden><div class="wrap"><h2>From my students</h2><div class="grid" id="wgrid"></div></div></section>
 
 <style>
-.book{background:var(--mist)}
 .book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form{background:var(--card);border-radius:8px;box-shadow:0 1px 2px #0001,0 14px 34px -18px #1c2c4c40;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:15px;font-weight:500}
-input,textarea,select{font:16px Jost,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input,textarea,select{font:16px Jost,sans-serif;min-height:48px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:84px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{min-height:0;width:20px;height:20px;margin-top:3px;flex:none}
-.err{color:#c2410c;font-size:14px;min-height:1em;margin:0}
-.done{display:none;border-radius:16px;padding:18px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{min-height:0;width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ink)}
+.err{color:#b4441f;font-size:14px;min-height:1em;margin:0}
+.done{display:none;border-radius:8px;padding:18px;background:var(--mist)}
+.small{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.book .wrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 </style>
 <section class="band book" id="book"><div class="wrap">
   <div>
-    <h2>Book your free consultation</h2>
-    <p>A relaxed 15-minute chat about your body, your health history and what you want from yoga. If you've taken the avatar quiz, your result is attached automatically so we can start from there.</p>
-    <p class="small">No pressure and no commitment. Your details are used only to get in touch with you about yoga.</p>
+    <h2>Let's have a chat</h2>
+    <p>Fill this in and WhatsApp will open with your message ready to send me. If you've done the quiz, your avatar comes along with it, so we can start from there.</p>
+    <p class="small">I only use your details to get back to you about yoga. Nothing else.</p>
     <p class="small" id="avatarTag"></p>
-    <div id="calWrap" hidden><p style="margin-top:20px"><strong>Prefer to pick a time yourself?</strong></p><a class="btn ghost" id="calBtn" href="#">See open slots</a></div>
+    <div id="calWrap" hidden><p style="margin-top:22px"><span class="hand">or just pick a time</span></p><a class="btn ghost" id="calBtn" href="#">See my free slots</a></div>
   </div>
   <form id="lead" novalidate>
     <label>Your name<input id="fName" autocomplete="name" required></label>
@@ -340,7 +336,7 @@ textarea{min-height:84px;resize:vertical}
     <label>I'm interested in
       <select id="fWant"><option>A free trial session</option><option>1:1 sessions</option><option>Small group classes</option><option>Online classes</option><option>Yoga for hormonal balance / PCOS</option><option>A duo session with a friend</option><option>Just exploring for now</option></select>
     </label>
-    <label>Anything I should know? (injuries, health conditions, goals)<textarea id="fNote"></textarea></label>
+    <label>Anything I should know? (injuries, health things, what you're hoping for)<textarea id="fNote"></textarea></label>
     <label class="chk"><input type="checkbox" id="fFree" checked> Yes, I'd like a free session</label>
     <label class="chk" id="planRow" hidden><input type="checkbox" id="fPlan" checked> Email me a free 7-day starter plan for my avatar</label>
     <p class="err" id="fErr"></p>
@@ -350,18 +346,20 @@ textarea{min-height:84px;resize:vertical}
 </div></section>
 
 <style>
-footer{padding:40px max(5vw,18px);text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
-footer img{height:120px;width:auto;margin:0 auto 10px}
-footer p{margin-inline:auto}.priv{max-width:620px;margin:14px auto 0;border:0}.priv summary{justify-content:center;gap:8px;min-height:44px}.priv summary::after{margin-left:0;font-size:18px}.priv p{text-align:left}
+footer{padding:44px max(5vw,18px) 40px;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .bye{font-size:34px;color:var(--ink);margin:0 auto 18px;transform:rotate(-2deg);display:table}
+footer img{height:96px;width:auto;margin:0 auto 10px}footer img.lt{display:block}:root[data-theme=dark] footer img.lt{display:none}@media(prefers-color-scheme:dark){footer img.lt{display:none}}:root[data-theme=light] footer img.lt{display:block}
+footer p{margin-inline:auto}.priv{max-width:620px;margin:14px auto 0;border:0}.priv summary{justify-content:center;gap:8px;min-height:44px}.priv summary::after{margin-left:0;font-size:18px;padding:0}.priv p{text-align:left}
 footer .soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}footer .soc a{color:var(--ink)}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 10px 30px #1c2c4c40;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}.float.show{opacity:1;transform:none;pointer-events:auto}
 </style>
-<style>.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 10px 30px #14294b40;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}.float.show{opacity:1;transform:none;pointer-events:auto}</style>
-<a class="btn float" id="float" href="#book">Book a free session</a>
+<a class="btn float" id="float" href="#book">Book a free chat</a>
 <footer>
+  <p class="hand bye">see you on the mat</p>
   <img class="lt" src="logo-navy.webp" alt="Yoga by Nats" width="106" height="120" loading="lazy"><img class="dk" src="logo-light.webp" alt="" width="106" height="120" loading="lazy">
   <div class="soc" id="soc"></div>
-  <div>Yoga supports, and does not replace, medical care. Please consult your doctor about any health condition.</div>
-  <details class="priv"><summary>Privacy</summary><p>Your quiz answers stay in your own browser. If you send the booking form, your name, contact details, avatar result and notes go only to Natasha, to arrange your session and send anything you asked for. They are never sold or shared. Ask any time to have them deleted.</p></details>
+  <div>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</div>
+  <details class="priv"><summary>Privacy</summary><p>Your quiz answers stay in your own browser. If you send the booking form, your name, contact details, avatar result and notes come only to me, so I can arrange your session and send anything you asked for. I never sell or share them, and you can ask me to delete them any time.</p></details>
   <p style="margin-top:14px">© <span id="yr"></span> Yoga by Nats</p>
 </footer>
 
@@ -451,7 +449,7 @@ const save=()=>{try{localStorage.setItem("ybn-quiz2",JSON.stringify({ans,step}))
 
 // element ring in hero
 $("ring").innerHTML=ORDER.map((k,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return `<span style="left:${50+40.5*Math.cos(a)}%;top:${50+40.5*Math.sin(a)}%"><b>${char(k)}</b></span>`}).join("");
-$("gal").innerHTML=ORDER.map(k=>`<a class="av" href="#avatar" style="--c:${EL[k].c}">${char(k)}<h3>${EL[k].avatar}</h3><p class="el">${EL[k].name}</p><p>${EL[k].joke}</p></a>`).join("");
+$("gal").innerHTML=ORDER.map(k=>`<a class="av" href="#avatar" style="--c:${EL[k].c}">${char(k)}<div><h3>${EL[k].avatar}</h3><p><span class="el">${EL[k].name}.</span> ${EL[k].joke}</p></div></a>`).join("");
 
 // shuffle option order per question, stable per visit
 const perm=Q.map(()=>{const p=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p});
@@ -533,7 +531,7 @@ function startBreath(k){
 let tab=0;
 let FRIEND=null;try{FRIEND=sessionStorage.getItem("ybn-friend")}catch(e){}
 const fm=location.hash.match(/^#from-(earth|water|fire|air|space)$/);if(fm){FRIEND=fm[1];try{sessionStorage.setItem("ybn-friend",FRIEND)}catch(e){}}
-let TABS=[];const baseTabs=["You","Superpowers","Watch-outs","Your yoga","Breathe","Try a pose"];
+let TABS=[];const baseTabs=["You","Strengths","Watch out for","Your yoga","Breathe","Try a pose"];
 const GIVES={earth:"steadiness and patience",water:"warmth and empathy",fire:"drive and focus",air:"ideas and lightness",space:"calm and perspective"};
 const NEEDS={earth:"a spark of energy",water:"structure",fire:"cooling down",air:"grounding",space:"feeling more in the body"};
 const BASE=location.origin+location.pathname.replace(/index\.html$/,"");
@@ -544,8 +542,8 @@ function panel(i){
  const P={
   "You":()=>`<h4>Your element mix</h4><p>${mixed?`You're an even blend of ${E.name} and ${EL[sec].name}.`:`${E.name} leads, with ${EL[sec].name} close behind.`} Everyone has all five; this is your current balance, and it can shift with season, stress and life stage.</p>
    <div class="meters">${ranked.map(k=>`<div class="meter"><span>${EL[k].name}</span><div><i data-w="${s[k]/Q.length*100}" style="background:${k===top?"#fff":EL[k].c}"></i></div><em>${Math.round(s[k]/Q.length*100)}%</em></div>`).join("")}</div>`,
-  "Superpowers":()=>`<h4>Your superpowers</h4>${L(E.pros)}<p class="small" style="margin-top:12px">Yoga doesn't change who you are. It helps you use these strengths without running yourself down.</p>`,
-  "Watch-outs":()=>`<h4>What to watch out for</h4>${L(E.cons)}<p class="small" style="margin-top:12px">When one element runs the show for too long, it tips out of balance. That's where the right practice helps.</p>`,
+  "Strengths":()=>`<h4>What you're good at</h4>${L(E.pros)}<p class="small" style="margin-top:12px">Yoga doesn't change who you are. It helps you use these strengths without running yourself down.</p>`,
+  "Watch out for":()=>`<h4>What tends to trip you up</h4>${L(E.cons)}<p class="small" style="margin-top:12px">When one element runs the show for too long, it tips out of balance. That's where the right practice helps.</p>`,
   "Your yoga":()=>`<h4>Yoga that suits you</h4><p>${Y.why}</p>${L(E.styles)}${mixed?`<p class="small" style="margin-top:12px">With your strong ${EL[sec].name} side, your plan would also include ${EL[sec].styles[0].toLowerCase()}.</p>`:""}<p class="small" style="margin-top:12px">A good start: two to three sessions a week.</p>`,
   "Breathe":()=>`<div class="breath"><h4 style="margin:0">${Y.breath.name}</h4><p style="margin:0;max-width:46ch">${Y.breath.how}</p>
    <div class="orb" id="orb" style="--c:${E.c};transition-duration:1s"><span id="orbT">Ready</span></div><p class="small" id="brRound" style="margin:0">&nbsp;</p>
@@ -585,7 +583,7 @@ function showResult(playNow){
   <div class="tabs" role="tablist" aria-label="Your result">${TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t}</button>`).join("")}</div>
   <div class="panel" id="panel" role="tabpanel"></div>
   <div class="pnav"><button class="btn ghost" id="pPrev">Back</button><button class="btn" id="pNext">Next</button></div>
-  <div class="rcta"><div><strong>Get a plan made for ${E.avatar.replace("The ","a ")}</strong><p>Book a free 15-minute consultation. Your avatar result comes with you.</p></div><div class="rbtns"><a class="btn" href="#book" id="rBook">Book free session</a>${CONFIG.calLink?`<a class="btn ghost" href="${esc(CONFIG.calLink)}" id="rCal" target="_blank" rel="noopener">Pick a time</a>`:""}</div></div>
+  <div class="rcta"><div><strong>Want a plan that fits you?</strong><p>Book a free 15-minute chat with me. I'll already know your avatar.</p></div><div class="rbtns"><a class="btn" href="#book" id="rBook">Book a free chat</a>${CONFIG.calLink?`<a class="btn ghost" href="${esc(CONFIG.calLink)}" id="rCal" target="_blank" rel="noopener">Pick a time</a>`:""}</div></div>
   <p class="small" style="margin-top:14px">A fun wellness and personality guide, not a medical assessment. <button class="restart-link" id="restart" style="color:#fff;text-decoration:underline">Retake the quiz</button></p>
  </div>`;
  showTab(0);startFx(top);if(playNow)setTimeout(()=>box.querySelector("h3").focus({preventScroll:true}),50);
@@ -612,14 +610,13 @@ $("qbox").addEventListener("click",e=>{
 render();
 
 // nervous system toggle
-const BODY=[["Heart","Races to prepare for action","Slows down and steadies"],["Breath","Short, fast, high in the chest","Deep and slow, into the belly"],["Digestion","Slows down; bloating is common","Switches back on"],["Muscles","Tense and braced, shoulders up","Soften and recover"],["Sleep","Light and restless","Deeper and more restful"],["Hormones","Stress hormones stay high and unsettle others","Stress hormones settle, giving the body room to rebalance"]];
+const BODY=[["Heart","Races to prepare for action","Slows down and steadies"],["Breath","Short, fast, high in the chest","Deep and slow, into the belly"],["Digestion","Slows down; bloating is common","Switches back on"],["Muscles","Tense and braced, shoulders up","Soften and recover"],["Sleep","Light and restless","Deeper and more restful"],["Hormones","Stress hormones stay high, which can throw others off","Stress hormones settle down, giving your body room to rebalance"]];
 const setMode=r=>{$("mStress").classList.toggle("on",!r);$("mRest").classList.toggle("on",r);$("bodyBox").className="body "+(r?"rest":"stress");
- $("bodyBox").innerHTML=BODY.map(x=>`<div class="brow"><b>${x[0]}</b><span>${r?x[2]:x[1]}</span></div>`).join("")+`<div class="brow"><b>&nbsp;</b><a class="btn" href="#book" style="justify-self:start">${r?"Train your body for this":"Learn to switch gears"}</a></div>`};
+ $("bodyBox").innerHTML=BODY.map(x=>`<div class="brow"><b>${x[0]}</b><span>${r?x[2]:x[1]}</span></div>`).join("")};
 $("mStress").addEventListener("click",()=>setMode(false));$("mRest").addEventListener("click",()=>setMode(true));setMode(false);
 // myths
-const MYTHS=[["I'm not flexible enough for yoga","That's like being too tired to sleep. Flexibility is something yoga builds, not something you need first."],["Yoga is just stretching","Good yoga builds strength, balance and breath control too, and it trains your nervous system to calm down."],["No pain, no gain","Pain is a signal to back off. Steady, comfortable effort is where real progress happens."],["Yoga is too slow to make a difference","Slow is the point. It teaches your body to leave stress mode, something fast workouts rarely do."],["I need to be young and fit to start","Yoga can be adapted to any age, body and fitness level. You start exactly where you are."]];
-$("mgrid").innerHTML=MYTHS.map(m=>`<button class="mcard"><div class="in"><div class="f"><small>Myth</small><b>"${m[0]}"</b><small>Tap to flip</small></div><div class="bk"><small style="color:inherit;opacity:.7">Truth</small><p>${m[1]}</p></div></div></button>`).join("");
-$("mgrid").addEventListener("click",e=>{const c=e.target.closest(".mcard");if(c)c.classList.toggle("flip")});
+const MYTHS=[["I'm not flexible enough for yoga.","I hear this the most. You don't need to be flexible to start. That's what the practice slowly gives you."],["Isn't yoga just stretching?","Stretching is a small part of it. We also build strength, work on balance and spend a lot of time on breathing."],["If it doesn't hurt, it isn't working.","Please don't push through pain in my class. Steady and comfortable is where the real change happens."],["Yoga is too slow for me.","I get it, slow can feel strange at first. But slow is exactly what teaches your body to switch off stress mode."],["I'm too old, or too unfit, to start.","Honestly, no. I adjust everything to where you are today."]];
+$("mgrid").innerHTML=MYTHS.map(m=>`<div class="said"><p class="q">"${m[0]}"</p><p>${m[1]}</p></div>`).join("");
 // floating CTA
 const fl=$("float"),inView=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};addEventListener("scroll",()=>fl.classList.toggle("show",scrollY>700&&!inView($("book"))&&!inView($("avatar"))),{passive:true});
 
