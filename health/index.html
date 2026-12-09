@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health form: before your first class | Yoga by Nats</title>
+<meta name="description" content="A short health form to fill in before your first class with Natasha at Yoga by Nats, so your practice is safe and suits your body.">
+<link rel="canonical" href="https://arahanthyadav-alt.github.io/yoga-by-nats/health/">
+<meta name="theme-color" content="#f7f2ea">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yoga by Nats">
+<meta property="og:title" content="Health form: before your first class">
+<meta property="og:description" content="A short health form to fill in before your first class with Natasha at Yoga by Nats, so your practice is safe and suits your body.">
+<meta property="og:url" content="https://arahanthyadav-alt.github.io/yoga-by-nats/health/">
+<meta property="og:image" content="https://arahanthyadav-alt.github.io/yoga-by-nats/og/og-main.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/page.css">
+<meta name="robots" content="noindex">
+<style>
+form{display:grid;gap:18px;margin-top:20px}
+label,fieldset{display:grid;gap:6px;font-size:15px;font-weight:500}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;margin-bottom:6px;padding:0}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea,select{font:16px Jost,sans-serif;min-height:48px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:flex;align-items:center;gap:8px;font-weight:400;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);min-height:44px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input,.chips input,.radios input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#1c2c4c}
+.radios{display:flex;flex-wrap:wrap;gap:8px 18px}.radios label{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.err{color:#b4441f;font-size:14px;min-height:1em;margin:0}
+.done{background:var(--mist);border-radius:12px;padding:20px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img class="lt" src="../mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="../mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
+  <nav class="links" aria-label="Main"><a href="../#story">About me</a><a href="../#avatar">Avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathe</a></nav>
+  <a class="btn" href="../#book">Free chat</a>
+</div></header>
+<main>
+<section class="band"><div class="narrow">
+  <div class="crumb"><a href="../">Home</a> / Health form</div>
+  <span class="hand">Before your first class</span>
+  <h1>Your health form</h1>
+  <p class="lead">This helps me plan a practice that's safe for your body. It takes about three minutes.</p>
+  <p class="small">Only I see your answers. I use them to plan your classes and keep you safe, and you can ask me to delete them at any time.</p>
+  <form id="hf" novalidate>
+    <div class="row2">
+      <label>Your name*<input type="text" id="name" autocomplete="name"></label>
+      <label>Age<input type="number" id="age" inputmode="numeric" min="16" max="100"></label>
+    </div>
+    <div class="row2">
+      <label>WhatsApp number*<input type="tel" id="phone" autocomplete="tel" placeholder="+91"></label>
+      <label>Email<input type="email" id="email" autocomplete="email"></label>
+    </div>
+    <label>Have you done yoga before?
+      <select id="exp"><option>Never</option><option>A little</option><option>Regularly in the past</option><option>Yes, I practise now</option></select>
+    </label>
+    <fieldset><legend>Do you have any of these? Tick all that apply.</legend>
+      <div class="chips" id="conds">
+        <label><input type="checkbox" value="PCOS / PCOD">PCOS / PCOD</label><label><input type="checkbox" value="Thyroid">Thyroid</label><label><input type="checkbox" value="High or low blood pressure">High or low blood pressure</label><label><input type="checkbox" value="Diabetes">Diabetes</label><label><input type="checkbox" value="Heart condition">Heart condition</label><label><input type="checkbox" value="Asthma">Asthma</label><label><input type="checkbox" value="Back or neck problems">Back or neck problems</label><label><input type="checkbox" value="Knee or hip problems">Knee or hip problems</label><label><input type="checkbox" value="Migraines">Migraines</label>
+      </div>
+    </fieldset>
+    <label>Any injuries, surgeries or pain right now? Anything else about your health I should know?<textarea id="details"></textarea></label>
+    <fieldset><legend>Are you pregnant, or have you had a baby in the last six months?</legend>
+      <div class="radios"><label><input type="radio" name="preg" value="No" checked>No</label><label><input type="radio" name="preg" value="Pregnant">I'm pregnant</label><label><input type="radio" name="preg" value="Had a baby in the last 6 months">I've had a baby recently</label></div>
+    </fieldset>
+    <fieldset><legend>Has a doctor ever told you to avoid certain kinds of exercise?</legend>
+      <div class="radios"><label><input type="radio" name="doc" value="No" checked>No</label><label><input type="radio" name="doc" value="Yes">Yes</label><label><input type="radio" name="doc" value="Not sure">Not sure</label></div>
+    </fieldset>
+    <label>What are you hoping yoga will help with?<textarea id="goals" style="min-height:70px"></textarea></label>
+    <div class="box" style="margin:6px 0">
+      <h3>Class policies</h3>
+      <ul class="small" style="margin:0">
+        <li>Please cancel or reschedule at least 12 hours before your class.</li>
+        <li>If you miss a class or cancel late, you get one free reschedule. After that, the class counts as used.</li>
+        <li>Classes aren't refundable, but they can always be rescheduled.</li>
+      </ul>
+    </div>
+    <label class="chk"><input type="checkbox" id="c1">I understand yoga is not medical treatment, and I'll keep my doctor informed about my health.</label>
+    <label class="chk"><input type="checkbox" id="c2">I'll stop if anything hurts, and I'll tell Natasha if my health changes.</label>
+    <label class="chk"><input type="checkbox" id="c3">I've read the class policies above.</label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit" id="send">Send my health form</button>
+  </form>
+  <div class="done" id="done" hidden role="status">
+    <h3 style="margin-top:0">Thank you, that's everything.</h3>
+    <p>I'll read it before our first class. If anything changes, just message me.</p>
+    <p class="small" id="waLine">Want to send me a copy on WhatsApp too? <a id="wa" href="#">Open WhatsApp</a></p>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="flinks"><a href="../breathe/">Free breathing tool</a><a href="../yoga-for-pcos/">Yoga for PCOS</a><a href="../yoga-for-stress-and-anxiety/">Yoga for stress and anxiety</a><a href="../yoga-for-better-sleep/">Yoga for better sleep</a><a href="../yoga-for-beginners/">Yoga for beginners</a><a href="../online-yoga-classes-bengaluru/">Online yoga classes</a><a href="../health/">Health form</a></div>
+  <img class="lt" src="../logo-navy.webp" alt="Yoga by Nats" width="71" height="80" loading="lazy"><img class="dk" src="../logo-light.webp" alt="" width="71" height="80" loading="lazy">
+  <p>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</p>
+  <p>© Yoga by Nats · <a href="https://wa.me/919922009105">WhatsApp</a> · <a href="https://instagram.com/yogabynats">Instagram</a> · <a href="mailto:yogabynats@gmail.com">yogabynats@gmail.com</a></p>
+</footer>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yogabynats.goatcounter.com/count"></script>
+<script>
+{
+const SHEET="https://script.google.com/macros/s/AKfycbwH1ZY0lTapdbsO2AUhxlr1Xf80QwD2ggjC0Y_JeJMPLxGYka5PW5tprrx2BtwAYJ58fQ/exec",WA="919922009105",$=id=>document.getElementById(id);
+const track=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
+$("hf").addEventListener("submit",e=>{
+ e.preventDefault();const v=id=>$(id).value.trim(),err=(m,id)=>{$("err").textContent=m;if(id)$(id).focus()};
+ const name=v("name"),phone=v("phone"),email=v("email"),digits=phone.replace(/\D/g,"");
+ if(!name)return err("Please add your name.","name");
+ if(digits.length<10||digits.length>13)return err("Please add your WhatsApp number (10 digits, with country code if outside India).","phone");
+ if(email&&!/^\S+@\S+\.\S+$/.test(email))return err("That email doesn't look right.","email");
+ if(!($("c1").checked&&$("c2").checked&&$("c3").checked))return err("Please tick the three boxes at the end to continue.","c1");
+ $("err").textContent="";
+ const conds=[...document.querySelectorAll("#conds input:checked")].map(x=>x.value);
+ const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
+ const d={type:"health",name,phone,email,age:v("age"),experience:v("exp"),conditions:conds.join(", "),details:v("details"),pregnancy:radio("preg"),doctorAdvice:radio("doc"),goals:v("goals"),consent:"Yes"};
+ fetch(SHEET,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).catch(()=>{});
+ track("health-form");
+ const msg=`Hi Natasha, I've filled in my health form.\n\nName: ${name}\nAge: ${d.age||"-"}\nYoga before: ${d.experience}\nConditions: ${d.conditions||"None"}\nInjuries/other: ${d.details||"-"}\nPregnancy: ${d.pregnancy}\nDoctor said to avoid exercise: ${d.doctorAdvice}\nHoping for: ${d.goals||"-"}`;
+ $("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;$("wa").target="_blank";$("wa").rel="noopener";
+ $("hf").hidden=true;$("done").hidden=false;$("done").scrollIntoView({block:"center"});
+});
+}
+</script>
+</body>
+</html>

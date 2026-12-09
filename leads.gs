@@ -4,7 +4,8 @@
  * What it does when someone sends the booking form on the website:
  *   1. Adds a row to the "Leads" tab of this Google Sheet.
  *   2. Emails Natasha a notification with their details.
- *   3. If they ticked the box, emails them a 7-day starter plan for their avatar.
+ *   3. Saves health forms (sent from /health/) to a separate "Health forms" tab and tells Natasha.
+ *   (The 7-day plan email is switched off on the website; the code below is kept in case you want it back.)
  *
  * Setup (about 5 minutes) — see SETUP.md for the step-by-step.
  */
@@ -16,6 +17,7 @@ const WHATSAPP = "919922009105";            // optional, e.g. "919876543210" —
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.type === "health") return saveHealth_(d);
     const sheet = getSheet_();
     sheet.appendRow([
       new Date(), clean_(d.name), clean_(d.phone), clean_(d.email), clean_(d.interest),
@@ -90,7 +92,7 @@ const PLANS = {
     "Yin practice (20 min): Child's pose, butterfly, sleeping swan, twist. Hold each for 2 to 3 minutes.",
     "Check in: rate your irritability and sleep from 1 to 10. Notice what softened."
   ]},
-  air: { name: "The 37-Tabs Cloud", focus: "ground a busy mind and build a routine", days: [
+  air: { name: "The Wandering Cloud", focus: "ground a busy mind and build a routine", days: [
     "Same time, same place: stand in Mountain pose for 1 minute, feeling both feet.",
     "Tree pose: 5 breaths each side, eyes on one still point. Wobbling is welcome.",
     "Grounding breath for 3 minutes: in 4, short pause, out 6.",
@@ -139,4 +141,29 @@ function escapeHtml_(s) {
 // Run this once from the editor to check the email looks right (sends to NATS_EMAIL).
 function testPlanEmail() {
   sendPlan_({ name: "Test", email: NATS_EMAIL, avatar: "air" });
+}
+
+// ---- Health forms (from the /health/ page) ----
+function saveHealth_(d) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("Health forms");
+  if (!sh) {
+    sh = ss.insertSheet("Health forms");
+    sh.appendRow(["Received", "Name", "WhatsApp", "Email", "Age", "Yoga before", "Conditions",
+                  "Injuries / other", "Pregnancy", "Doctor said avoid exercise", "Hoping for", "Consent"]);
+    sh.setFrozenRows(1);
+    sh.getRange("1:1").setFontWeight("bold");
+  }
+  sh.appendRow([new Date(), clean_(d.name), clean_(d.phone), clean_(d.email), clean_(d.age), clean_(d.experience),
+                clean_(d.conditions), clean_(d.details), clean_(d.pregnancy), clean_(d.doctorAdvice), clean_(d.goals), clean_(d.consent)]);
+  if (NATS_EMAIL) {
+    MailApp.sendEmail({
+      to: NATS_EMAIL,
+      subject: "Health form received: " + clean_(d.name),
+      body: "A new health form has been saved in the \"Health forms\" tab of your leads sheet.\n\nName: " + d.name +
+            "\nConditions: " + (d.conditions || "None ticked") + "\nPregnancy: " + d.pregnancy +
+            "\nDoctor said avoid exercise: " + d.doctorAdvice + "\nInjuries / other: " + (d.details || "-")
+    });
+  }
+  return ContentService.createTextOutput("ok");
 }

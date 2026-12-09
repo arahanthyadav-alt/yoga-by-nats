@@ -16,6 +16,7 @@ Every version is saved as its own branch named `version/...`. The live site uses
 | `version/v10-no-music` | 6 Dec, 16:32 | Music removed, revolving icons fixed |
 | `version/v11-natasha-name` | 6 Dec, 16:37 | Natasha's name in personal text (last "polished" design) |
 | `version/v12-personal-redesign` | 7 Dec, 22:30 | Personal redesign: Natasha's voice, polaroid video, warm paper look |
+| `version/v13-final-brief` | 9 Dec | Final build from the 10-piece brief: Marcellus look, her story and line, online-only classes, policies, health form, breathing tool, five topic pages |
 
 ## How to restore a version
 

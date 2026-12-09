@@ -47,3 +47,33 @@ calendar-click, lead-submit.
 Each result has its own link, e.g. `/a/water/`, which shows that avatar's preview card on
 WhatsApp and Instagram. People who open it are taken to the quiz and, when they finish,
 see a "You + friend" comparison.
+
+## 7. Health forms (new)
+The `/health/` page saves each form to a "Health forms" tab in the same Google Sheet and emails Natasha.
+To switch this on, update the Apps Script once: open the sheet, **Extensions → Apps Script**, replace
+everything with the new `leads.gs`, Save, then **Deploy → Manage deployments → Edit (pencil) →
+Version: New version → Deploy**. The web app link stays the same.
+Send new students this link before their first class: `/health/`.
+
+## 8. Reminders and thank-you messages
+**Calendar bookings (Cal.com):** Cal.com sends a booking confirmation by itself. For the reminder
+the day before and the thank-you afterwards, open Cal.com → **Workflows** and add two:
+"24 hours before event starts" and "After event ends", using the messages below.
+(If Workflows isn't available on your Cal.com plan, send them from WhatsApp instead.)
+
+**WhatsApp bookings:** save these as WhatsApp Business **Quick replies** (Settings → Business tools →
+Quick replies) so each one is two taps.
+
+Reminder (`/remind`):
+> Hi {name}, just a reminder of our free chat tomorrow at {time}. I'll send the video link a few
+> minutes before. If you need to move it, just let me know. See you then, Natasha
+
+Thank-you (`/thanks`):
+> Hi {name}, thank you for the chat today, it was lovely to meet you. As we discussed, I'd suggest
+> {plan}. Before your first class, please fill in this short health form: {site}/health/
+> Any questions, just message me. Natasha
+
+## 9. Photos from the shoot
+Put the photos in a `photos/` folder (WebP or JPG, under 300 KB each) and set in `CONFIG`:
+- `heroPhoto`: the top-of-page portrait (wide), shown on the video card
+- `photo`: the story photo (tall)
