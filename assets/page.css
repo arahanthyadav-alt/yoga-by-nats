@@ -1,6 +1,13 @@
 /* Shared styles for the inner pages (breathing tool, health form, topic pages).
-   Same look as the home page: logo navy on warm paper, clay accent, Marcellus + Jost. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#121a2b);--ink:light-dark(#1c2c4c,#efe8dc);--soft:light-dark(#5a5f6e,#bcb5a9);--mist:light-dark(#efe6d7,#182238);--card:light-dark(#fffcf6,#1b263c);--line:light-dark(#e0d5c3,#2c3850);--acc:light-dark(#9a5236,#e3a283)}
+   Same look as the home page: logo navy on warm paper, clay accent, Marcellus + Jost.  */
+@font-face{font-family:Marcellus;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/marcellus-400.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/jost-300.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jost-400.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jost-500.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/jost-600.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#f7f2ea;--ink:#1c2c4c;--soft:#5a5f6e;--mist:#efe6d7;--card:#fffcf6;--line:#e0d5c3;--acc:#9a5236}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a2b;--ink:#efe8dc;--soft:#bcb5a9;--mist:#182238;--card:#1b263c;--line:#2c3850;--acc:#e3a283}}
+:root[data-theme=dark]{--bg:#121a2b;--ink:#efe8dc;--soft:#bcb5a9;--mist:#182238;--card:#1b263c;--line:#2c3850;--acc:#e3a283}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}img{max-width:100%;height:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -19,7 +26,7 @@ p,li{text-wrap:pretty}
 .lead{font-size:19px}.soft{color:var(--soft)}.small{font-size:15px;color:var(--soft)}
 .dk{display:none}@media(prefers-color-scheme:dark){.lt{display:none}.dk{display:inline}}
 :root[data-theme=light] .lt{display:inline}:root[data-theme=light] .dk{display:none}:root[data-theme=dark] .lt{display:none}:root[data-theme=dark] .dk{display:inline}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px Marcellus,Georgia,serif;white-space:nowrap}.brand img{height:34px;width:auto}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.links a{text-decoration:none;font-size:15px;color:var(--soft)}.links a:hover{color:var(--ink)}
@@ -44,3 +51,5 @@ footer{padding:40px max(5vw,18px);text-align:center;color:var(--soft);font-size:
 footer .flinks{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 auto 16px;max-width:760px}footer .flinks a{color:var(--soft);font-size:15px;padding:11px 4px;display:inline-block}
 footer img{height:80px;width:auto;margin:6px auto 10px;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.art{margin:8px 0 30px;max-width:420px}@media(max-width:600px){.art{max-width:320px}}.art svg{width:100%;height:auto;display:block}.art-sm{max-width:300px;margin:0 0 18px}

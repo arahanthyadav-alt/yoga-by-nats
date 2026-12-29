@@ -20,10 +20,10 @@ BREATHE = {
 .mins button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .stage{display:grid;justify-items:center;gap:18px;text-align:center}
 .ring{position:relative;width:min(400px,80vw);aspect-ratio:1;display:grid;place-items:center}
-.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
-.orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 34%,#fffaf1 0,color-mix(in srgb,var(--acc) 35%,#fffaf1) 48%,color-mix(in srgb,var(--acc) 70%,#1c2c4c) 100%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 20px 60px -20px #1c2c4c66}
-.say{position:absolute;inset:0;display:grid;place-content:center;gap:4px;color:#1c2c4c;pointer-events:none}
-.say b{font:400 clamp(24px,4vw,32px) Marcellus,Georgia,serif}.say span{font-size:22px;font-weight:500}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed var(--line);border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
+.orb{width:100%;height:100%;border-radius:50%;background:var(--acc);background:radial-gradient(circle at 40% 34%,#fffaf1 0,color-mix(in srgb,var(--acc) 35%,#fffaf1) 48%,color-mix(in srgb,var(--acc) 70%,#1c2c4c) 100%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 20px 60px -20px #1c2c4c66}
+.say b{font:400 clamp(26px,4vw,34px) Marcellus,Georgia,serif;color:var(--ink)}
+.cnt{position:absolute;inset:0;display:grid;place-items:center;font:500 26px Jost,sans-serif;color:#1c2c4c;pointer-events:none}
 .left{font-size:15px;color:var(--soft);min-height:1.4em}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @media(max-width:820px){.tool{grid-template-columns:1fr}.stage{order:-1}}
@@ -33,15 +33,18 @@ BREATHE = {
     <div class="crumb"><a href="../">Home</a> / Breathing tool</div>
     <span class="hand">Free tool</span>
     <h1>Breathe with me</h1>
+    <figure class="art art-sm">__SEATED__</figure>
     <p class="lead">Pick a rhythm and a time, then follow the circle. Breathe in as it grows, and out as it gets smaller.</p>
     <div class="pick" id="pick" role="group" aria-label="Breathing rhythm"></div>
     <div class="mins" id="mins" role="group" aria-label="How long">
       <button type="button" data-m="1">1 minute</button><button type="button" data-m="3" aria-pressed="true">3 minutes</button><button type="button" data-m="5">5 minutes</button>
     </div>
+    <p class="small"><strong>Tip:</strong> add this page to your home screen (Share → Add to Home Screen on iPhone, or ⋮ → Install app on Android) and it works even offline.</p>
     <p class="small">Sit or lie down comfortably and breathe through your nose if you can. If you feel dizzy, stop and breathe normally. Skip the holds if you're pregnant or have high blood pressure.</p>
   </div>
   <div class="stage">
-    <div class="ring"><div class="orb" id="orb"></div><div class="say" aria-live="polite"><b id="phase">Ready when you are</b><span id="count"></span></div></div>
+    <div class="ring"><div class="orb" id="orb"></div><span class="cnt" id="count" aria-hidden="true"></span></div>
+    <div class="say" aria-live="polite"><b id="phase">Ready</b></div>
     <div class="left" id="left"></div>
     <div class="ctrl"><button class="btn" id="go" type="button">Start</button><button class="btn ghost" id="reset" type="button">Reset</button><button class="btn ghost" id="share" type="button">Share</button></div>
     <p class="small" id="msg"></p>
@@ -66,7 +69,7 @@ let key=(location.hash.slice(1) in P)?location.hash.slice(1):"calm",mins=3,run=f
 const track=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
 $("pick").innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===key}"><b>${v.name}</b><span>${v.ph.map(p=>p[0].replace("Breathe ","").toLowerCase()+" "+p[1]).join(" · ")}<br>${v.why}</span></button>`).join("");
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
-function stop(msg){run=false;clearTimeout(t);clearInterval(tick);$("go").textContent="Start";const o=$("orb");o.style.transitionDuration="1.2s";o.style.transform="scale(.42)";$("phase").textContent=msg||"Ready when you are";$("count").textContent="";}
+function stop(msg){run=false;clearTimeout(t);clearInterval(tick);$("go").textContent="Start";const o=$("orb");o.style.transitionDuration="1.2s";o.style.transform="scale(.42)";$("phase").textContent=msg||"Ready";$("count").textContent="";}
 function start(){
  run=true;$("go").textContent="Pause";$("after").hidden=true;endAt=Date.now()+(paused||mins*60000);paused=0;track("breathe-start-"+key);
  tick=setInterval(()=>{const l=Math.max(0,endAt-Date.now());$("left").textContent=fmt(l/1000)+" left";if(l<=0){stop("Well done");$("left").textContent="";$("after").hidden=false;track("breathe-done-"+key)}},250);
@@ -141,7 +144,7 @@ textarea{min-height:90px;resize:vertical}
     </fieldset>
     <label>What are you hoping yoga will help with?<textarea id="goals" style="min-height:70px"></textarea></label>
     <div class="box" style="margin:6px 0">
-      <h3>Class policies</h3>
+      <h2 style="margin-top:0;font-size:23px">Class policies</h2>
       <ul class="small" style="margin:0">
         <li>Please cancel or reschedule at least 12 hours before your class.</li>
         <li>If you miss a class or cancel late, you get one free reschedule. After that, the class counts as used.</li>

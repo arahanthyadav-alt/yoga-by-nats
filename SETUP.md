@@ -77,3 +77,13 @@ Thank-you (`/thanks`):
 Put the photos in a `photos/` folder (WebP or JPG, under 300 KB each) and set in `CONFIG`:
 - `heroPhoto`: the top-of-page portrait (wide), shown on the video card
 - `photo`: the story photo (tall)
+
+## 10. Installing the site like an app
+Visitors can add the site to their home screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app).
+The breathing tool then works offline. If you ever change a file and visitors keep seeing the old one,
+raise the number in `const CACHE = "ybn-v15"` at the top of `sw.js` (e.g. to `ybn-v16`).
+
+## 11. Rebuilding the inner pages
+The breathing tool, health form and topic pages are generated. After editing anything in `tools/`
+(topics.py, tools_pages.py, art.py, build_pages.py), run from the repository root:
+`python3 tools/build_pages.py && python3 tools/typography.py`

@@ -18,6 +18,7 @@ Every version is saved as its own branch named `version/...`. The live site uses
 | `version/v12-personal-redesign` | 7 Dec, 22:30 | Personal redesign: Natasha's voice, polaroid video, warm paper look |
 | `version/v13-final-brief` | 9 Dec | Final build from the 10-piece brief: Marcellus look, her story and line, online-only classes, policies, health form, breathing tool, five topic pages |
 | `version/v14-design-review` | 30 Dec | Nine-lens design review: mobile menu, contrast, smart quotes, tap targets, press feedback, simpler form, clearer signifiers |
+| `version/v15-polish` | 30 Dec | Older-iPhone compatibility, zero accessibility issues, self-hosted fonts (Lighthouse 100), pose illustrations, installable app with offline breathing tool |
 
 ## How to restore a version
 

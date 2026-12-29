@@ -18,7 +18,7 @@ def page(slug, title, description, body, extra_head="", script=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} | Yoga by Nats</title>
+<title>{html.escape(title, quote=False)} | Yoga by Nats</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#f7f2ea">
@@ -28,8 +28,9 @@ def page(slug, title, description, body, extra_head="", script=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}og/og-main.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Yoga by Nats"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/page.css">
 {extra_head}
 </head>
@@ -47,11 +48,12 @@ def page(slug, title, description, body, extra_head="", script=""):
 </main>
 <footer>
   <div class="flinks"><a href="../breathe/">Free breathing tool</a><a href="../yoga-for-pcos/">Yoga for PCOS</a><a href="../yoga-for-stress-and-anxiety/">Yoga for stress and anxiety</a><a href="../yoga-for-better-sleep/">Yoga for better sleep</a><a href="../yoga-for-beginners/">Yoga for beginners</a><a href="../online-yoga-classes-bengaluru/">Online yoga classes</a><a href="../health/">Health form</a></div>
-  <img class="lt" src="../logo-navy.webp" alt="Yoga by Nats" width="71" height="80" loading="lazy"><img class="dk" src="../logo-light.webp" alt="" width="71" height="80" loading="lazy">
+  <img class="lt" src="../logo-navy-sm.webp" alt="Yoga by Nats" width="71" height="80" loading="lazy"><img class="dk" src="../logo-light-sm.webp" alt="" width="71" height="80" loading="lazy">
   <p>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</p>
   <p>© Yoga by Nats · <a href="https://wa.me/919922009105">WhatsApp</a> · <a href="https://instagram.com/yogabynats">Instagram</a> · <a href="mailto:yogabynats@gmail.com">yogabynats@gmail.com</a></p>
 </footer>
 <script>{{const mb=document.getElementById("menuBtn"),mp=document.getElementById("menuPanel"),set=o=>{{mb.setAttribute("aria-expanded",o);mp.hidden=!o}};mb.addEventListener("click",()=>set(mp.hidden));addEventListener("keydown",e=>{{if(e.key==="Escape"&&!mp.hidden){{set(false);mb.focus()}}}})}}</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{{}}));</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yogabynats.goatcounter.com/count"></script>
 {script}
 </body>
@@ -75,11 +77,12 @@ def related(current):
     return f'<h3>Read next</h3><div class="related">{links}</div>'
 
 
-def article(slug, label, title, description, sections_html):
+def article(slug, label, title, description, sections_html, art_svg=""):
     body = f'''<article class="band"><div class="narrow">
-  <div class="crumb"><a href="../">Home</a> / {html.escape(label)}</div>
-  <span class="hand">{html.escape(label)}</span>
-  <h1>{html.escape(title)}</h1>
+  <div class="crumb"><a href="../">Home</a> / {html.escape(label, quote=False)}</div>
+  <span class="hand">{html.escape(label, quote=False)}</span>
+  <h1>{html.escape(title, quote=False)}</h1>
+  <figure class="art">{art_svg}</figure>
   {sections_html}
   {DIV}
   {related(slug)}
@@ -101,12 +104,14 @@ def write(slug, content):
 # ---------------------------------------------------------------- topic pages
 from topics import TOPICS  # noqa: E402  (content lives in tools/topics.py)
 
+import art  # noqa: E402
 for t in TOPICS:
-    article(t["slug"], t["label"], t["title"], t["description"], t["html"])
+    article(t["slug"], t["label"], t["title"], t["description"], t["html"], getattr(art, t["art"]))
 
 # ---------------------------------------------------------------- breathing tool + health form
 from tools_pages import BREATHE, HEALTH  # noqa: E402
 
+BREATHE["body"] = BREATHE["body"].replace("__SEATED__", art.SEATED)
 for p in (BREATHE, HEALTH):
     write(p["slug"], page(p["slug"], p["title"], p["description"], p["body"], p.get("head", ""), p["script"]))
 

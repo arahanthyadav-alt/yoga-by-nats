@@ -5,7 +5,7 @@ DOC = ('<p class="note">This page is general guidance, not medical advice. Pleas
 
 TOPICS = [
 {
- "slug": "yoga-for-pcos", "label": "Yoga for PCOS",
+ "slug": "yoga-for-pcos", "art": "BRIDGE", "label": "Yoga for PCOS",
  "title": "Yoga for PCOS: what helps, from a teacher who has it",
  "description": "Natasha lives with PCOS and teaches yoga for women's health. How yoga fits into looking after PCOS, what she focuses on in class, and a 10-minute routine to try.",
  "html": """
@@ -35,7 +35,7 @@ TOPICS = [
 <p>If you'd like a practice built around your own body and cycle, that's what I do in my one-on-one classes.</p>
 """},
 {
- "slug": "yoga-for-stress-and-anxiety", "label": "Yoga for stress and anxiety",
+ "slug": "yoga-for-stress-and-anxiety", "art": "CHILD", "label": "Yoga for stress and anxiety",
  "title": "Yoga for stress and anxiety: how to switch off \"always on\" mode",
  "description": "Simple yoga and breathing for stress and anxiety from Natasha at Yoga by Nats: why long breaths out work, signs you're stuck in stress mode, and a 5-minute reset.",
  "html": """
@@ -63,7 +63,7 @@ TOPICS = [
 <p class="note">Yoga can support you, but it isn't a replacement for professional help. If anxiety is affecting your daily life, or you're having panic attacks, please talk to your doctor or a mental health professional.</p>
 """},
 {
- "slug": "yoga-for-better-sleep", "label": "Yoga for better sleep",
+ "slug": "yoga-for-better-sleep", "art": "LEGS_WALL", "label": "Yoga for better sleep",
  "title": "Yoga for better sleep: a gentle 10-minute bedtime routine",
  "description": "Why your body won't switch off at night, and a gentle 10-minute yoga and breathing routine for better sleep, from Natasha at Yoga by Nats.",
  "html": """
@@ -90,7 +90,7 @@ TOPICS = [
 <p class="note">If you've had trouble sleeping for weeks, wake up gasping, or snore loudly, please see your doctor. These can have medical causes that yoga won't fix.</p>
 """},
 {
- "slug": "yoga-for-beginners", "label": "Yoga for beginners",
+ "slug": "yoga-for-beginners", "art": "TREE", "label": "Yoga for beginners",
  "title": "Yoga for beginners: you don't need to be flexible to start",
  "description": "New to yoga? Natasha explains what a first class is really like, what you need, how often to practise, the mistakes to avoid and three poses to start with.",
  "html": """
@@ -122,7 +122,7 @@ TOPICS = [
 </div>
 """ + DOC},
 {
- "slug": "online-yoga-classes-bengaluru", "label": "Online yoga classes",
+ "slug": "online-yoga-classes-bengaluru", "art": "LAPTOP", "label": "Online yoga classes",
  "title": "Online yoga classes from Bengaluru: live, personal and from home",
  "description": "Live online yoga classes with Natasha (RYT 200) from Bengaluru: one-on-one or small groups, 7 am to 7 pm India time, with a focus on women's health and PCOS.",
  "html": """
