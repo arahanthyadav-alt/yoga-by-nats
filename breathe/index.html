@@ -41,8 +41,11 @@
 <header class="top"><div class="in">
   <a class="brand" href="../"><img class="lt" src="../mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="../mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
   <nav class="links" aria-label="Main"><a href="../#story">About me</a><a href="../#avatar">Avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathe</a></nav>
-  <a class="btn" href="../#book">Free chat</a>
-</div></header>
+  <a class="btn nb" href="../#book"><span class="w">Book a free chat</span><span class="m">Free chat</span></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+</div>
+<div class="mpanel" id="menuPanel" hidden><a href="../">Home</a><a href="../#story">About me</a><a href="../#avatar">Take the avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathing tool</a><a href="../#book" class="btn">Book a free chat</a></div>
+</header>
 <main>
 <section class="band"><div class="wrap tool">
   <div>
@@ -54,7 +57,7 @@
     <div class="mins" id="mins" role="group" aria-label="How long">
       <button type="button" data-m="1">1 minute</button><button type="button" data-m="3" aria-pressed="true">3 minutes</button><button type="button" data-m="5">5 minutes</button>
     </div>
-    <p class="small">Sit or lie down comfortably and breathe through your nose if you can. If you feel dizzy, stop and breathe normally. Skip the holds if you're pregnant or have high blood pressure.</p>
+    <p class="small">Sit or lie down comfortably and breathe through your nose if you can. If you feel dizzy, stop and breathe normally. Skip the holds if you’re pregnant or have high blood pressure.</p>
   </div>
   <div class="stage">
     <div class="ring"><div class="orb" id="orb"></div><div class="say" aria-live="polite"><b id="phase">Ready when you are</b><span id="count"></span></div></div>
@@ -72,16 +75,17 @@
 <footer>
   <div class="flinks"><a href="../breathe/">Free breathing tool</a><a href="../yoga-for-pcos/">Yoga for PCOS</a><a href="../yoga-for-stress-and-anxiety/">Yoga for stress and anxiety</a><a href="../yoga-for-better-sleep/">Yoga for better sleep</a><a href="../yoga-for-beginners/">Yoga for beginners</a><a href="../online-yoga-classes-bengaluru/">Online yoga classes</a><a href="../health/">Health form</a></div>
   <img class="lt" src="../logo-navy.webp" alt="Yoga by Nats" width="71" height="80" loading="lazy"><img class="dk" src="../logo-light.webp" alt="" width="71" height="80" loading="lazy">
-  <p>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</p>
+  <p>Yoga supports your doctor’s advice, it doesn’t replace it. Please check with them about any health condition.</p>
   <p>© Yoga by Nats · <a href="https://wa.me/919922009105">WhatsApp</a> · <a href="https://instagram.com/yogabynats">Instagram</a> · <a href="mailto:yogabynats@gmail.com">yogabynats@gmail.com</a></p>
 </footer>
+<script>{const mb=document.getElementById("menuBtn"),mp=document.getElementById("menuPanel"),set=o=>{mb.setAttribute("aria-expanded",o);mp.hidden=!o};mb.addEventListener("click",()=>set(mp.hidden));addEventListener("keydown",e=>{if(e.key==="Escape"&&!mp.hidden){set(false);mb.focus()}})}</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yogabynats.goatcounter.com/count"></script>
 <script>
 {
 const P={
  calm:{name:"Calm",why:"For stress and a busy mind. Long breaths out.",ph:[["Breathe in",4],["Breathe out",6]]},
  box:{name:"Steady",why:"For focus and feeling settled. Four equal sides.",ph:[["Breathe in",4],["Hold",4],["Breathe out",4],["Hold",4]]},
- cool:{name:"Cool down",why:"For when you're wound up or angry. Out twice as long.",ph:[["Breathe in",4],["Breathe out",8]]},
+ cool:{name:"Cool down",why:"For when you’re wound up or angry. Out twice as long.",ph:[["Breathe in",4],["Breathe out",8]]},
  wake:{name:"Wake up",why:"For low energy. Brisk and even.",ph:[["Breathe in",3],["Breathe out",3]]},
  sleep:{name:"Sleepy",why:"For winding down at night. In, hold, then a long breath out.",ph:[["Breathe in",4],["Hold",7],["Breathe out",8]]}
 };

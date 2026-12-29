@@ -22,20 +22,23 @@
 <header class="top"><div class="in">
   <a class="brand" href="../"><img class="lt" src="../mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="../mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
   <nav class="links" aria-label="Main"><a href="../#story">About me</a><a href="../#avatar">Avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathe</a></nav>
-  <a class="btn" href="../#book">Free chat</a>
-</div></header>
+  <a class="btn nb" href="../#book"><span class="w">Book a free chat</span><span class="m">Free chat</span></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+</div>
+<div class="mpanel" id="menuPanel" hidden><a href="../">Home</a><a href="../#story">About me</a><a href="../#avatar">Take the avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathing tool</a><a href="../#book" class="btn">Book a free chat</a></div>
+</header>
 <main>
 <article class="band"><div class="narrow">
   <div class="crumb"><a href="../">Home</a> / Online yoga classes</div>
   <span class="hand">Online yoga classes</span>
   <h1>Online yoga classes from Bengaluru: live, personal and from home</h1>
   
-<p class="lead">All my classes are live on video right now. You practise at home, and I'm right there with you, watching, guiding and helping you adjust.</p>
+<p class="lead">All my classes are live on video right now. You practise at home, and I’m right there with you, watching, guiding and helping you adjust.</p>
 <h2>How it works</h2>
 <ul>
 <li><strong>Live, not recorded.</strong> I can see you, so I can correct you just like in a studio.</li>
 <li><strong>One-on-one or small groups.</strong> One-on-one is fully built around you. Small groups are a few people, so I still see everyone.</li>
-<li><strong>Timings.</strong> Between 7 am and 7 pm, India time. We'll find a slot that fits your day.</li>
+<li><strong>Timings.</strong> Between 7 am and 7 pm, India time. We’ll find a slot that fits your day.</li>
 <li><strong>From anywhere.</strong> Bengaluru, elsewhere in India, or abroad.</li>
 </ul>
 <h2>What you need</h2>
@@ -46,9 +49,9 @@
 <li>A steady internet connection</li>
 </ul>
 <h2>Who I teach</h2>
-<p>Everyone, from complete beginners to people who've practised for years. Women's health is my focus: I live with PCOS myself, and I did my 200-hour teacher training at Mila (Aayana Yoga Academy) in Bengaluru.</p>
+<p>Everyone, from complete beginners to people who’ve practised for years. Women’s health is my focus: I live with PCOS myself, and I did my 200-hour teacher training at Mila (Aayana Yoga Academy) in Bengaluru.</p>
 <h2>How to start</h2>
-<p>Book a free 15-minute chat. We'll talk about your body and what you're hoping for, try a little breathing, and I'll suggest what would suit you. Prices depend on the format and how often you practise, so I share them on that call.</p>
+<p>Book a free 15-minute chat. We’ll talk about your body and what you’re hoping for, try a little breathing, and I’ll suggest what would suit you. Prices depend on the format and how often you practise, so I share them on that call.</p>
 
   <div class="div" aria-hidden="true"><i></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1C10.8 7 13 9.2 19 10 13 10.8 10.8 13 10 19 9.2 13 7 10.8 1 10 7 9.2 9.2 7 10 1Z" fill="currentColor"/></svg><i></i></div>
   <h3>Read next</h3><div class="related"><a href="../yoga-for-pcos/">Yoga for PCOS</a><a href="../yoga-for-stress-and-anxiety/">Stress and anxiety</a><a href="../yoga-for-better-sleep/">Better sleep</a><a href="../yoga-for-beginners/">Beginners</a><a href="../breathe/">Breathing tool</a></div>
@@ -62,9 +65,10 @@
 <footer>
   <div class="flinks"><a href="../breathe/">Free breathing tool</a><a href="../yoga-for-pcos/">Yoga for PCOS</a><a href="../yoga-for-stress-and-anxiety/">Yoga for stress and anxiety</a><a href="../yoga-for-better-sleep/">Yoga for better sleep</a><a href="../yoga-for-beginners/">Yoga for beginners</a><a href="../online-yoga-classes-bengaluru/">Online yoga classes</a><a href="../health/">Health form</a></div>
   <img class="lt" src="../logo-navy.webp" alt="Yoga by Nats" width="71" height="80" loading="lazy"><img class="dk" src="../logo-light.webp" alt="" width="71" height="80" loading="lazy">
-  <p>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</p>
+  <p>Yoga supports your doctor’s advice, it doesn’t replace it. Please check with them about any health condition.</p>
   <p>© Yoga by Nats · <a href="https://wa.me/919922009105">WhatsApp</a> · <a href="https://instagram.com/yogabynats">Instagram</a> · <a href="mailto:yogabynats@gmail.com">yogabynats@gmail.com</a></p>
 </footer>
+<script>{const mb=document.getElementById("menuBtn"),mp=document.getElementById("menuPanel"),set=o=>{mb.setAttribute("aria-expanded",o);mp.hidden=!o};mb.addEventListener("click",()=>set(mp.hidden));addEventListener("keydown",e=>{if(e.key==="Escape"&&!mp.hidden){set(false);mb.focus()}})}</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yogabynats.goatcounter.com/count"></script>
 
 </body>

@@ -37,8 +37,11 @@ def page(slug, title, description, body, extra_head="", script=""):
 <header class="top"><div class="in">
   <a class="brand" href="../"><img class="lt" src="../mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="../mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
   <nav class="links" aria-label="Main"><a href="../#story">About me</a><a href="../#avatar">Avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathe</a></nav>
-  <a class="btn" href="../#book">Free chat</a>
-</div></header>
+  <a class="btn nb" href="../#book"><span class="w">Book a free chat</span><span class="m">Free chat</span></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+</div>
+<div class="mpanel" id="menuPanel" hidden><a href="../">Home</a><a href="../#story">About me</a><a href="../#avatar">Take the avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathing tool</a><a href="../#book" class="btn">Book a free chat</a></div>
+</header>
 <main>
 {body}
 </main>
@@ -48,6 +51,7 @@ def page(slug, title, description, body, extra_head="", script=""):
   <p>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</p>
   <p>© Yoga by Nats · <a href="https://wa.me/919922009105">WhatsApp</a> · <a href="https://instagram.com/yogabynats">Instagram</a> · <a href="mailto:yogabynats@gmail.com">yogabynats@gmail.com</a></p>
 </footer>
+<script>{{const mb=document.getElementById("menuBtn"),mp=document.getElementById("menuPanel"),set=o=>{{mb.setAttribute("aria-expanded",o);mp.hidden=!o}};mb.addEventListener("click",()=>set(mp.hidden));addEventListener("keydown",e=>{{if(e.key==="Escape"&&!mp.hidden){{set(false);mb.focus()}}}})}}</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yogabynats.goatcounter.com/count"></script>
 {script}
 </body>

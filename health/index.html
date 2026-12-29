@@ -36,14 +36,17 @@ textarea{min-height:90px;resize:vertical}
 <header class="top"><div class="in">
   <a class="brand" href="../"><img class="lt" src="../mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="../mark-light.webp" alt="" width="44" height="34">Yoga by Nats</a>
   <nav class="links" aria-label="Main"><a href="../#story">About me</a><a href="../#avatar">Avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathe</a></nav>
-  <a class="btn" href="../#book">Free chat</a>
-</div></header>
+  <a class="btn nb" href="../#book"><span class="w">Book a free chat</span><span class="m">Free chat</span></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+</div>
+<div class="mpanel" id="menuPanel" hidden><a href="../">Home</a><a href="../#story">About me</a><a href="../#avatar">Take the avatar quiz</a><a href="../#classes">Classes</a><a href="../breathe/">Breathing tool</a><a href="../#book" class="btn">Book a free chat</a></div>
+</header>
 <main>
 <section class="band"><div class="narrow">
   <div class="crumb"><a href="../">Home</a> / Health form</div>
   <span class="hand">Before your first class</span>
   <h1>Your health form</h1>
-  <p class="lead">This helps me plan a practice that's safe for your body. It takes about three minutes.</p>
+  <p class="lead">This helps me plan a practice that’s safe for your body. It takes about three minutes.</p>
   <p class="small">Only I see your answers. I use them to plan your classes and keep you safe, and you can ask me to delete them at any time.</p>
   <form id="hf" novalidate>
     <div class="row2">
@@ -64,7 +67,7 @@ textarea{min-height:90px;resize:vertical}
     </fieldset>
     <label>Any injuries, surgeries or pain right now? Anything else about your health I should know?<textarea id="details"></textarea></label>
     <fieldset><legend>Are you pregnant, or have you had a baby in the last six months?</legend>
-      <div class="radios"><label><input type="radio" name="preg" value="No" checked>No</label><label><input type="radio" name="preg" value="Pregnant">I'm pregnant</label><label><input type="radio" name="preg" value="Had a baby in the last 6 months">I've had a baby recently</label></div>
+      <div class="radios"><label><input type="radio" name="preg" value="No" checked>No</label><label><input type="radio" name="preg" value="Pregnant">I’m pregnant</label><label><input type="radio" name="preg" value="Had a baby in the last 6 months">I’ve had a baby recently</label></div>
     </fieldset>
     <fieldset><legend>Has a doctor ever told you to avoid certain kinds of exercise?</legend>
       <div class="radios"><label><input type="radio" name="doc" value="No" checked>No</label><label><input type="radio" name="doc" value="Yes">Yes</label><label><input type="radio" name="doc" value="Not sure">Not sure</label></div>
@@ -75,18 +78,18 @@ textarea{min-height:90px;resize:vertical}
       <ul class="small" style="margin:0">
         <li>Please cancel or reschedule at least 12 hours before your class.</li>
         <li>If you miss a class or cancel late, you get one free reschedule. After that, the class counts as used.</li>
-        <li>Classes aren't refundable, but they can always be rescheduled.</li>
+        <li>Classes aren’t refundable, but they can always be rescheduled.</li>
       </ul>
     </div>
-    <label class="chk"><input type="checkbox" id="c1">I understand yoga is not medical treatment, and I'll keep my doctor informed about my health.</label>
-    <label class="chk"><input type="checkbox" id="c2">I'll stop if anything hurts, and I'll tell Natasha if my health changes.</label>
-    <label class="chk"><input type="checkbox" id="c3">I've read the class policies above.</label>
+    <label class="chk"><input type="checkbox" id="c1">I understand yoga is not medical treatment, and I’ll keep my doctor informed about my health.</label>
+    <label class="chk"><input type="checkbox" id="c2">I’ll stop if anything hurts, and I’ll tell Natasha if my health changes.</label>
+    <label class="chk"><input type="checkbox" id="c3">I’ve read the class policies above.</label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn" type="submit" id="send">Send my health form</button>
   </form>
   <div class="done" id="done" hidden role="status">
-    <h3 style="margin-top:0">Thank you, that's everything.</h3>
-    <p>I'll read it before our first class. If anything changes, just message me.</p>
+    <h3 style="margin-top:0">Thank you, that’s everything.</h3>
+    <p>I’ll read it before our first class. If anything changes, just message me.</p>
     <p class="small" id="waLine">Want to send me a copy on WhatsApp too? <a id="wa" href="#">Open WhatsApp</a></p>
   </div>
 </div></section>
@@ -94,9 +97,10 @@ textarea{min-height:90px;resize:vertical}
 <footer>
   <div class="flinks"><a href="../breathe/">Free breathing tool</a><a href="../yoga-for-pcos/">Yoga for PCOS</a><a href="../yoga-for-stress-and-anxiety/">Yoga for stress and anxiety</a><a href="../yoga-for-better-sleep/">Yoga for better sleep</a><a href="../yoga-for-beginners/">Yoga for beginners</a><a href="../online-yoga-classes-bengaluru/">Online yoga classes</a><a href="../health/">Health form</a></div>
   <img class="lt" src="../logo-navy.webp" alt="Yoga by Nats" width="71" height="80" loading="lazy"><img class="dk" src="../logo-light.webp" alt="" width="71" height="80" loading="lazy">
-  <p>Yoga supports your doctor's advice, it doesn't replace it. Please check with them about any health condition.</p>
+  <p>Yoga supports your doctor’s advice, it doesn’t replace it. Please check with them about any health condition.</p>
   <p>© Yoga by Nats · <a href="https://wa.me/919922009105">WhatsApp</a> · <a href="https://instagram.com/yogabynats">Instagram</a> · <a href="mailto:yogabynats@gmail.com">yogabynats@gmail.com</a></p>
 </footer>
+<script>{const mb=document.getElementById("menuBtn"),mp=document.getElementById("menuPanel"),set=o=>{mb.setAttribute("aria-expanded",o);mp.hidden=!o};mb.addEventListener("click",()=>set(mp.hidden));addEventListener("keydown",e=>{if(e.key==="Escape"&&!mp.hidden){set(false);mb.focus()}})}</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://yogabynats.goatcounter.com/count"></script>
 <script>
 {
@@ -107,7 +111,7 @@ $("hf").addEventListener("submit",e=>{
  const name=v("name"),phone=v("phone"),email=v("email"),digits=phone.replace(/\D/g,"");
  if(!name)return err("Please add your name.","name");
  if(digits.length<10||digits.length>13)return err("Please add your WhatsApp number (10 digits, with country code if outside India).","phone");
- if(email&&!/^\S+@\S+\.\S+$/.test(email))return err("That email doesn't look right.","email");
+ if(email&&!/^\S+@\S+\.\S+$/.test(email))return err("That email doesn’t look right.","email");
  if(!($("c1").checked&&$("c2").checked&&$("c3").checked))return err("Please tick the three boxes at the end to continue.","c1");
  $("err").textContent="";
  const conds=[...document.querySelectorAll("#conds input:checked")].map(x=>x.value);
@@ -115,7 +119,7 @@ $("hf").addEventListener("submit",e=>{
  const d={type:"health",name,phone,email,age:v("age"),experience:v("exp"),conditions:conds.join(", "),details:v("details"),pregnancy:radio("preg"),doctorAdvice:radio("doc"),goals:v("goals"),consent:"Yes"};
  fetch(SHEET,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).catch(()=>{});
  track("health-form");
- const msg=`Hi Natasha, I've filled in my health form.\n\nName: ${name}\nAge: ${d.age||"-"}\nYoga before: ${d.experience}\nConditions: ${d.conditions||"None"}\nInjuries/other: ${d.details||"-"}\nPregnancy: ${d.pregnancy}\nDoctor said to avoid exercise: ${d.doctorAdvice}\nHoping for: ${d.goals||"-"}`;
+ const msg=`Hi Natasha, I’ve filled in my health form.\n\nName: ${name}\nAge: ${d.age||"-"}\nYoga before: ${d.experience}\nConditions: ${d.conditions||"None"}\nInjuries/other: ${d.details||"-"}\nPregnancy: ${d.pregnancy}\nDoctor said to avoid exercise: ${d.doctorAdvice}\nHoping for: ${d.goals||"-"}`;
  $("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;$("wa").target="_blank";$("wa").rel="noopener";
  $("hf").hidden=true;$("done").hidden=false;$("done").scrollIntoView({block:"center"});
 });
