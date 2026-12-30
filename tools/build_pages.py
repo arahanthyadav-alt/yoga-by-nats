@@ -80,7 +80,6 @@ def related(current):
 def article(slug, label, title, description, sections_html, art_svg=""):
     body = f'''<article class="band"><div class="narrow">
   <div class="crumb"><a href="../">Home</a> / {html.escape(label, quote=False)}</div>
-  <span class="hand">{html.escape(label, quote=False)}</span>
   <h1>{html.escape(title, quote=False)}</h1>
   <figure class="art">{art_svg}</figure>
   {sections_html}

@@ -30,7 +30,7 @@
 .stage{display:grid;justify-items:center;gap:18px;text-align:center}
 .ring{position:relative;width:min(400px,80vw);aspect-ratio:1;display:grid;place-items:center}
 .ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed var(--line);border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
-.orb{width:100%;height:100%;border-radius:50%;background:var(--acc);background:radial-gradient(circle at 40% 34%,#fffaf1 0,color-mix(in srgb,var(--acc) 35%,#fffaf1) 48%,color-mix(in srgb,var(--acc) 70%,#1c2c4c) 100%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 20px 60px -20px #1c2c4c66}
+.orb{width:100%;height:100%;border-radius:50%;background:var(--acc);background:radial-gradient(circle at 40% 34%,#fffaf1 0,color-mix(in srgb,var(--acc) 35%,#fffaf1) 48%,color-mix(in srgb,var(--acc) 70%,#1c2c4c) 100%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 20px 60px -20px var(--shadow)}
 .say b{font:400 clamp(26px,4vw,34px) Marcellus,Georgia,serif;color:var(--ink)}
 .cnt{position:absolute;inset:0;display:grid;place-items:center;font:500 26px Jost,sans-serif;color:#1c2c4c;pointer-events:none}
 .left{font-size:15px;color:var(--soft);min-height:1.4em}
@@ -51,7 +51,6 @@
 <section class="band"><div class="wrap tool">
   <div>
     <div class="crumb"><a href="../">Home</a> / Breathing tool</div>
-    <span class="hand">Free tool</span>
     <h1>Breathe with me</h1>
     <figure class="art art-sm"><svg viewBox="0 0 240 150" role="img" aria-label="Illustration of someone sitting cross-legged, breathing" class="pose" style="color:var(--ink)"><path d="M34 118C22 78 64 34 122 36s100 28 90 72-68 34-108 30S40 150 34 118Z" fill="var(--mist)"/><path d="M28 128H212" stroke="currentColor" stroke-width="1.6" opacity=".35" fill="none"/><circle cx="120" cy="36" r="10" fill="currentColor" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
 <path d="M120 52V88" stroke-width="13"/>

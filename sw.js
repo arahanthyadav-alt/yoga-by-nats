@@ -1,7 +1,7 @@
 /* Yoga by Nats service worker: makes the site installable and the breathing tool work offline.
    Pages: network first (always fresh when online), cached copy when offline.
    Fonts, styles and images: cache first. Other sites (YouTube, stats, Google) are never cached. */
-const CACHE = "ybn-v16";
+const CACHE = "ybn-v17";
 const CORE = ["./", "index.html", "breathe/", "assets/page.css", "manifest.webmanifest",
   "fonts/jost-300.woff2", "fonts/jost-400.woff2", "fonts/jost-500.woff2", "fonts/jost-600.woff2", "fonts/marcellus-400.woff2",
   "logo-navy.webp", "logo-light.webp", "logo-navy-sm.webp", "logo-light-sm.webp", "mark-navy.webp", "mark-light.webp",

@@ -37,32 +37,36 @@
 @font-face{font-family:Jost;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/jost-600.woff2) format("woff2")}
 
 :root{color-scheme:light dark;--bg:#f7f2ea;--ink:#1c2c4c;--soft:#5a5f6e;--mist:#efe6d7;--card:#fffcf6;--line:#e0d5c3;--acc:#9a5236;--accInk:#fff;--quizbg:#1c2c4c;--earth:#9a7b4f;--water:#3d7ea6;--fire:#d0603e;--air:#5fa8c2;--space:#7b68b8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a2b;--ink:#efe8dc;--soft:#bcb5a9;--mist:#182238;--card:#1b263c;--line:#2c3850;--acc:#e3a283;--accInk:#121a2b;--quizbg:#0b1222}}
-:root[data-theme=dark]{--bg:#121a2b;--ink:#efe8dc;--soft:#bcb5a9;--mist:#182238;--card:#1b263c;--line:#2c3850;--acc:#e3a283;--accInk:#121a2b;--quizbg:#0b1222}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--shadow:rgba(28,44,76,.28)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--shadow:rgba(0,0,0,.5);--bg:#121a2b;--ink:#efe8dc;--soft:#bcb5a9;--mist:#182238;--card:#1b263c;--line:#2c3850;--acc:#e3a283;--accInk:#121a2b;--quizbg:#0b1222}}
+:root[data-theme=dark]{--shadow:rgba(0,0,0,.5);--bg:#121a2b;--ink:#efe8dc;--soft:#bcb5a9;--mist:#182238;--card:#1b263c;--line:#2c3850;--acc:#e3a283;--accInk:#121a2b;--quizbg:#0b1222}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}img{max-width:100%;height:auto}
+[hidden]{display:none!important}
+::selection{background:color-mix(in srgb,var(--acc) 28%,transparent);color:var(--ink)}
+html{accent-color:var(--ink);caret-color:var(--acc);scrollbar-color:color-mix(in srgb,var(--ink) 35%,transparent) transparent}
+::placeholder{color:var(--soft);opacity:1}
+.num,.meter em,#count,.qcount{font-variant-numeric:tabular-nums}img{max-width:100%;height:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.005em;line-height:1.12;text-wrap:balance;margin:0 0 .4em}
 h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:26px}
-p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+p{margin:0 0 1em;max-width:33em}a{color:inherit}
 .band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.wrap{max-width:1140px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
-.btn{transition:transform .15s ease,background-color .2s,color .2s,box-shadow .2s}.btn:hover{box-shadow:0 6px 18px -8px #1c2c4c66}.btn:active,.opt:active,.tabs button:active,.mode button:active{transform:scale(.97)}
+.btn{transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease,box-shadow 200ms ease}.btn:active,.opt:active,.tabs button:active,.mode button:active,.menu:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 6px 18px -8px var(--shadow)}.opt:hover{border-color:var(--ink)}.av:hover svg{transform:rotate(-4deg) scale(1.04)}.av:hover .go{transform:translateX(3px);color:var(--ink)}.vid button:hover .play{transform:scale(1.06)}}
 .btn.busy{pointer-events:none;opacity:.7}
 p,li{text-wrap:pretty}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .dk{display:none}@media(prefers-color-scheme:dark){.lt{display:none}.dk{display:block}}
 :root[data-theme=light] .lt{display:block}:root[data-theme=light] .dk{display:none}:root[data-theme=dark] .lt{display:none}:root[data-theme=dark] .dk{display:block}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-property:opacity,color,background-color,border-color,visibility!important}.ring,.ring span b,.badge svg{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){body::before{mix-blend-mode:screen;opacity:.04}}
 .hand{font:500 13px/1.3 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
 .div{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--acc);margin:0 auto}.div i{height:1px;width:min(90px,18vw);background:currentColor;opacity:.5}.div svg{width:14px;height:14px}
 .leaf{width:44px;height:44px;color:var(--acc);display:block;margin-bottom:8px}
@@ -73,10 +77,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);ma
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.links a{text-decoration:none;font-size:15px;color:var(--soft)}.links a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .menu{display:none;flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);border-radius:12px;cursor:pointer;place-items:center}
-.bars,.bars::before,.bars::after{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s;content:"";position:relative}.bars::before{position:absolute;top:-7px}.bars::after{position:absolute;top:7px}
+.bars,.bars::before,.bars::after{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform 200ms var(--ease-out),background-color 200ms ease;content:"";position:relative}.bars::before{position:absolute;top:-7px}.bars::after{position:absolute;top:7px}
 .menu[aria-expanded=true] .bars{background:transparent}.menu[aria-expanded=true] .bars::before{transform:translateY(7px) rotate(45deg)}.menu[aria-expanded=true] .bars::after{transform:translateY(-7px) rotate(-45deg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mpanel{display:grid;gap:2px;padding:8px max(5vw,18px) 18px;border-top:1px solid var(--line)}.mpanel a{text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid var(--line)}.mpanel a.btn{margin-top:12px;border:0;padding:0 26px;justify-self:stretch}
+.mpanel{display:grid;gap:2px;padding:8px max(5vw,18px) 18px;border-top:1px solid var(--line);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}@starting-style{.mpanel{opacity:0;transform:translateY(-8px)}}.mpanel a{text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid var(--line)}.mpanel a.btn{margin-top:12px;border:0;padding:0 26px;justify-self:stretch}
 .nb{white-space:nowrap}.nb .m{display:none}@media(max-width:820px){.nb .w{display:none}.nb .m{display:inline}}
 @media(min-width:821px){.mpanel{display:none!important}}
 @media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}.menu{display:grid}nav .wrap>.btn{min-height:40px;padding:0 14px;font-size:14px}}
@@ -101,12 +105,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .tlink{color:var(--ink);text-underline-offset:4px;font-weight:500;padding:12px 4px}
 .creds{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:var(--soft);font-size:14px}.creds span{display:flex;align-items:center;gap:8px}.creds svg{width:10px;height:10px;color:var(--acc)}
 .frame{position:relative;max-width:600px;width:100%;justify-self:center}
-.frame .card{background:var(--card);padding:10px;border-radius:14px;box-shadow:0 1px 2px #0002,0 24px 50px -24px #1c2c4c55}
+.frame .card{background:var(--card);padding:10px;border-radius:14px;box-shadow:0 1px 2px #0002,0 24px 50px -24px var(--shadow)}
 .vid{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 30% 30%,#3a4a6b,#1c2c4c 70%);border-radius:8px}
 .vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
 .vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.vid .play{position:relative;width:74px;height:74px;border-radius:50%;background:#fffdf8ee;display:grid;place-items:center;box-shadow:0 8px 30px #0005;transition:transform .2s}
-.vid button:hover .play,.vid button:focus-visible .play{transform:scale(1.08)}.vid button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.vid .play{position:relative;width:74px;height:74px;border-radius:50%;background:#fffdf8ee;display:grid;place-items:center;box-shadow:0 8px 30px #0005;transition:transform 200ms var(--ease-out)}
+.vid button:focus-visible .play{transform:scale(1.06)}.vid button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .vid .play::after{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #1c2c4c}
 .frame .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 4px;color:var(--soft);font-size:14px}
 .frame .line{position:absolute;right:-26px;bottom:-30px;width:120px;color:var(--acc);opacity:.55;pointer-events:none}
@@ -115,9 +119,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 <main id="main">
 <section class="band" id="top"><div class="wrap hero">
   <div>
-    <span class="hand">Online yoga · from Bengaluru</span>
     <h1>Hi, I’m Natasha.</h1>
-    <p class="lead">I teach slow, steady and strong yoga online. Less about touching your toes, more about feeling calm and at home in your own body.</p>
+    <p class="lead">I teach slow, steady and strong yoga online, from Bengaluru. Less about touching your toes, more about feeling calm and at home in your own body.</p>
     <p class="aside">I live with PCOS, so I know what it’s like when your body doesn’t always cooperate. My classes are for everyone, with a special place for women’s health.</p>
     <div class="cta"><button class="btn" id="heroPlay" type="button">Watch my 1-minute hello</button><a class="btn ghost" href="#avatar">Find your yoga avatar</a><a class="tlink" href="#book">or book a free chat</a></div>
     <div class="creds"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1C10.8 7 13 9.2 19 10 13 10.8 10.8 13 10 19 9.2 13 7 10.8 1 10 7 9.2 9.2 7 10 1Z" fill="currentColor"/></svg>RYT 200, Mila (Aayana Yoga Academy)</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1C10.8 7 13 9.2 19 10 13 10.8 10.8 13 10 19 9.2 13 7 10.8 1 10 7 9.2 9.2 7 10 1Z" fill="currentColor"/></svg>8+ years of practice</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1C10.8 7 13 9.2 19 10 13 10.8 10.8 13 10 19 9.2 13 7 10.8 1 10 7 9.2 9.2 7 10 1Z" fill="currentColor"/></svg>Live online, 7 am to 7 pm</span></div>
@@ -140,7 +143,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .ph-empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--soft);font-size:14px;background:var(--card);background:radial-gradient(circle at 50% 40%,var(--card),color-mix(in srgb,var(--mist) 60%,var(--card)))}.ph-empty img{width:110px!important;height:auto!important;opacity:.55}
 .side{display:grid;gap:18px;align-content:start}
 .side .scrap{background:var(--card);padding:20px 22px;border-radius:12px}
-.side .scrap p{margin:0;font-size:16px;color:var(--soft)}.side .scrap .hand{display:block;margin-bottom:8px}
+.side .scrap p{margin:0;font-size:16px;color:var(--soft)}.cardh{font:500 15px/1.3 Jost,sans-serif;margin:0 0 6px;color:var(--ink)}
 @media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band story" id="story"><div class="wrap">
@@ -153,9 +156,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <span class="sign">Natasha</span>
   </div>
   <div class="side">
-    <div class="ph" id="photoWrap" hidden><img id="photo" hidden alt="Natasha practising yoga" loading="lazy"><div class="ph-empty" id="photoEmpty"><img class="lt" src="mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="mark-light.webp" alt="" width="44" height="34"><span>Photo coming soon</span></div></div>
-    <div class="scrap"><span class="hand">What I care about</span><p>Women’s hormonal health, busy minds that can’t switch off, and bodies that have been told they’re “not flexible enough”.</p></div>
-    <div class="scrap"><span class="hand">What I’m not</span><p>A drill sergeant. Nobody gets pushed into a pose in my class.</p></div>
+    <div class="ph" id="photoWrap" hidden><div class="ph-empty" id="photoEmpty"><img class="lt" src="mark-navy.webp" alt="" width="44" height="34"><img class="dk" src="mark-light.webp" alt="" width="44" height="34"><span>Photo coming soon</span></div></div>
+    <div class="scrap"><h3 class="cardh">What I care about</h3><p>Women’s hormonal health, busy minds that can’t switch off, and bodies that have been told they’re “not flexible enough”.</p></div>
+    <div class="scrap"><h3 class="cardh">What I’m not</h3><p>A drill sergeant. Nobody gets pushed into a pose in my class.</p></div>
   </div>
 </div></section>
 
@@ -173,9 +176,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
-#approach .wrap{max-width:760px}
+#approach .wrap{max-width:680px}
 #approach p{font-size:18px}
-#approach .pull{font:400 clamp(26px,3vw,32px)/1.25 Marcellus,Georgia,serif;border-left:3px solid var(--acc);padding-left:20px;margin:28px 0}
+#approach .pull{font:400 clamp(26px,3vw,32px)/1.25 Marcellus,Georgia,serif;color:var(--acc);margin:30px 0}
 </style>
 <section class="band" id="approach"><div class="wrap">
   <h2>How I teach</h2>
@@ -191,7 +194,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .mode{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .mode button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}
 .mode button.on{background:var(--ink);color:var(--bg)}
-.body{border-radius:8px;padding:6px 22px;background:var(--card);transition:background .5s}
+.body{border-radius:12px;padding:6px 22px;background:var(--card);transition:background-color 250ms ease}
 .body.stress{background:var(--card);background:color-mix(in srgb,#c8643f 9%,var(--card))}.body.rest{background:var(--card);background:color-mix(in srgb,#4a7f9c 9%,var(--card))}
 .brow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.brow:last-child{border:0}
 .brow b{font-weight:600}.brow span{color:var(--soft)}
@@ -224,14 +227,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .orbit{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center;border-radius:50%;background:var(--card);background:radial-gradient(circle closest-side,var(--card) 0 63%,color-mix(in srgb,var(--card) 45%,var(--mist)) 64% 100%)}
 .orbit .logo{position:absolute;left:50%;top:50%;width:41%;transform:translate(-50%,-50%)}
 .ring{position:absolute;inset:0;animation:spin 90s linear infinite}
-.ring span{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 4px 12px #1c2c4c1a;display:grid;place-items:center}
+.ring span{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);box-shadow:0 4px 12px var(--shadow);display:grid;place-items:center}
 .ring span b{display:block;width:74%;height:74%;animation:spin 90s linear infinite reverse}.ring svg{width:100%;height:100%;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .gal{display:grid;gap:0;margin-top:14px}
 .av{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
-.av:last-child{border:0}.av svg{width:56px;height:56px;transition:transform .25s}.av:hover svg{transform:rotate(-8deg) scale(1.06)}
+.av:last-child{border:0}.av svg{width:56px;height:56px;transition:transform 200ms var(--ease-out)}
 .av h3{font-size:22px;margin:0}.av p{font-size:15px;color:var(--soft);margin:0}.av .el{color:var(--ink);font-weight:500}.av .el::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
-.av{grid-template-columns:56px minmax(0,1fr) 20px!important}.av .go{color:var(--soft);font-size:20px;transition:transform .2s}.av:hover .go{transform:translateX(4px);color:var(--ink)}
+.av{grid-template-columns:56px minmax(0,1fr) 20px!important}.av .go{width:18px;height:18px;color:var(--soft);transition:transform 200ms var(--ease-out),color 200ms ease}
 @media(max-width:820px){.gallery .wrap{grid-template-columns:1fr}.orbit{max-width:340px}}
 </style>
 <section class="band gallery" id="meet"><div class="wrap">
@@ -243,7 +246,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <h2>Meet the five avatars</h2>
     <p>Yoga talks about five elements in all of us: earth, water, fire, air and space. I turned them into little characters to make them easier to remember. Most people have a bit of all five, but one usually shows up the most.</p>
     <div class="gal" id="gal"></div>
-    <p class="hand" style="margin-top:14px">which one sounds like you?</p>
+    <p style="margin-top:16px;color:var(--soft)">Which one sounds like you?</p>
   </div>
 </div></section>
 
@@ -253,12 +256,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px;text-align:center}.pair svg{width:90px;height:90px}.pair b{display:block;font:400 20px Marcellus,Georgia,serif}
 .quiz h2,.quiz p{color:#fff}.quiz .qbox p{color:var(--ink)}.quiz .qbox .small,.quiz .qbox .mix{color:var(--soft)}.quiz .sub{opacity:.85}
 .qbox{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(22px,4vw,44px);margin-top:26px;max-width:860px}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transition:transform 250ms var(--ease-out)}
 .qcount{font-size:14px;color:var(--soft);margin-bottom:6px}
 .qtext{font:400 clamp(26px,3.4vw,34px)/1.15 Marcellus,Georgia,serif;margin-bottom:18px}
 .opts{display:grid;gap:10px}
-.opt{display:block;width:100%;text-align:left;min-height:52px;padding:13px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Jost,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s}
-.opt:hover{border-color:var(--ink);transform:translateX(3px)}.opt.on{border-color:var(--ink);background:var(--mist)}
+.opt{display:block;width:100%;text-align:left;min-height:52px;padding:13px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Jost,sans-serif;cursor:pointer;transition:border-color 150ms ease,background-color 150ms ease,transform 160ms var(--ease-out)}
+.opt.on{border-color:var(--ink);background:var(--mist)}
 .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}#back,.restart-link{background:none;border:0;color:var(--soft);font:15px Jost,sans-serif;cursor:pointer;min-height:44px;min-width:44px;padding:0 12px}
 .qnav .btn:disabled{opacity:.35;cursor:not-allowed}
 .opt{display:flex;align-items:center;gap:12px}.tick{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center}
@@ -276,16 +279,16 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:24px 0 14px;padding-bottom:6px;scroll-snap-type:x mandatory}
 .tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff59;background:transparent;color:#fff;font:500 15px Jost,sans-serif;cursor:pointer}
 .tabs button.on{background:#fff;color:var(--b1);border-color:#fff}
-.panel{background:#ffffff17;border:1px solid #ffffff33;border-radius:22px;padding:clamp(18px,3vw,30px);min-height:280px;animation:rise .45s ease}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.panel{background:#ffffff17;border:1px solid #ffffff33;border-radius:16px;padding:clamp(18px,3vw,30px);min-height:280px;animation:rise 200ms var(--ease-out)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 .panel h4{font:400 30px/1.1 Marcellus,Georgia,serif;margin:0 0 12px}.panel ul{padding-left:20px;margin:0}.panel li{margin-bottom:9px}
 .panel ol{padding-left:22px;margin:0 0 12px}.panel ol li{margin-bottom:8px}
 .meters{display:grid;gap:9px;margin:16px 0 4px}.meter{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px}
-.meter div{height:10px;border-radius:6px;background:#ffffff2e;overflow:hidden}.meter i{display:block;height:100%;width:0;transition:width 1s ease}.meter em{font-style:normal;text-align:right}
+.meter div{height:10px;border-radius:6px;background:#ffffff2e;overflow:hidden}.meter i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;transition:transform 600ms var(--ease-out)}.meter em{font-style:normal;text-align:right}
 .pnav{display:flex;justify-content:space-between;margin-top:14px;gap:10px}
 .res .btn{background:#fff;color:var(--b1);border-color:#fff}.res .btn.ghost{background:transparent;color:#fff;border-color:#ffffffa6}
 .breath{display:grid;justify-items:center;gap:14px;text-align:center}
-.orb{width:190px;height:190px;border-radius:50%;background:var(--c);background:radial-gradient(circle at 38% 32%,#fff 0,color-mix(in srgb,var(--c) 70%,#fff) 45%,var(--c));transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;display:grid;place-items:center;box-shadow:0 0 60px #ffffff40}
+.orb{width:190px;height:190px;border-radius:50%;background:var(--c);background:radial-gradient(circle at 38% 32%,#fff 0,color-mix(in srgb,var(--c) 70%,#fff) 45%,var(--c));transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;display:grid;place-items:center;box-shadow:0 18px 40px -14px rgba(0,0,0,.35)}
 .orb span{color:#14294b;font:600 22px Jost,sans-serif;transform:scale(1.4);text-align:center}
 .rcta{margin-top:20px;background:#fff;border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 .quiz .qbox.res .rcta p{color:#14294b;margin:0}.rcta strong{display:block;font:400 24px Marcellus,Georgia,serif;color:#14294b}
@@ -308,8 +311,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:640px){.rowi{grid-template-columns:1fr;gap:4px}}
 </style>
 <section class="band classes" id="classes"><div class="wrap">
-  <span class="hand">Classes</span>
-  <h2 style="margin-top:10px">How we can work together</h2>
+  <h2>How we can work together</h2>
   <p style="color:var(--soft)">All my classes are live and online right now, so you can join from anywhere.</p>
   <div class="rows">
     <div class="rowi"><h3>One-on-one</h3><p>Just you and me, live on video. Best if you have PCOS, an injury, or you simply want a plan that’s completely yours.</p></div>
@@ -333,8 +335,7 @@ details p{color:var(--soft);margin:0 0 14px}
 </style>
 <section class="band" id="first"><div class="wrap">
   <div>
-    <span class="hand">Your free call</span>
-    <h2 style="margin-top:10px">What happens on our first call</h2>
+      <h2>What happens on our first call</h2>
     <p>It’s 15 minutes on video, and there’s no pressure to sign up for anything.</p>
     <ol class="steps">
       <li>You tell me about you: your body, any injuries or health things, and why you’re thinking about yoga.</li>
@@ -343,7 +344,7 @@ details p{color:var(--soft);margin:0 0 14px}
       <li>I tell you what I think would suit you: the style, how often, and which format.</li>
     </ol>
     <div class="policy">
-      <span class="hand">Good to know</span>
+      <h3 class="cardh">Good to know</h3>
       <ul>
         <li>Before your first class, I’ll ask you to fill in a short <a href="health/">health form</a>.</li>
         <li>Need to cancel or move a class? Just let me know at least 12 hours before.</li>
@@ -368,21 +369,20 @@ details p{color:var(--soft);margin:0 0 14px}
 
 <style>
 .book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
-form{background:var(--card);border-radius:8px;box-shadow:0 1px 2px #0001,0 14px 34px -18px #1c2c4c40;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form{background:var(--card);border-radius:8px;box-shadow:0 1px 2px #0001,0 14px 34px -18px var(--shadow);padding:clamp(20px,3vw,32px);display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:15px;font-weight:500}.opt-l{font-weight:400;color:var(--soft)}.hint{font-weight:400;color:var(--soft);font-size:14px;margin-top:-4px}
 input,textarea,select{font:16px Jost,sans-serif;min-height:48px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:84px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{min-height:0;width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ink)}
 .err{color:#b4441f;font-size:14px;min-height:1em;margin:0}
-.done{display:none;border-radius:8px;padding:18px;background:var(--mist);animation:rise .4s ease}
+.done{display:none;border-radius:8px;padding:18px;background:var(--mist);animation:rise 250ms var(--ease-out)}
 .small{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.book .wrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 </style>
 <section class="band book" id="book"><div class="wrap">
   <div>
-    <span class="hand">Let’s talk</span>
-    <h2 style="margin-top:10px">Book a free chat</h2>
+      <h2>Book a free chat</h2>
     <p>Fill this in and WhatsApp will open with your message ready to send me. If you’ve done the quiz, your avatar comes along with it, so we can start from there.</p>
     <p><strong style="font-weight:500">I’ll reply the same day.</strong></p>
     <p class="small">I only use your details to get back to you about yoga. Nothing else.</p>
@@ -412,7 +412,7 @@ footer .bye{font:400 28px Marcellus,Georgia,serif;color:var(--ink);margin:0 auto
 footer img{height:96px;width:auto;margin:0 auto 10px}footer img.lt{display:block}:root[data-theme=dark] footer img.lt{display:none}@media(prefers-color-scheme:dark){footer img.lt{display:none}}:root[data-theme=light] footer img.lt{display:block}
 footer p{margin-inline:auto}.priv{max-width:620px;margin:14px auto 0;border:0}.priv summary{justify-content:center;gap:8px;min-height:44px}.priv summary::after{margin-left:0;font-size:18px;padding:0}.priv p{text-align:left}
 footer .soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}footer .soc a{color:var(--ink);padding:11px 4px;display:inline-block}
-.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 10px 30px #1c2c4c40;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}.float.show{opacity:1;transform:none;pointer-events:auto}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 10px 30px var(--shadow);opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 200ms}.float.show{opacity:1;transform:none;visibility:visible}
 </style>
 <a class="btn float" id="float" href="#book">Book a free chat</a>
 </main>
@@ -533,7 +533,7 @@ const save=()=>{try{localStorage.setItem("ybn-quiz3",JSON.stringify({ans,step}))
 
 // element ring in hero
 $("ring").innerHTML=ORDER.map((k,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return `<span style="left:${50+40.5*Math.cos(a)}%;top:${50+40.5*Math.sin(a)}%"><b>${char(k)}</b></span>`}).join("");
-$("gal").innerHTML=ORDER.map(k=>`<a class="av" href="#avatar" style="--c:${EL[k].c}">${char(k)}<div><h3>${EL[k].avatar}</h3><p><span class="el">${EL[k].name}</span> · ${EL[k].joke}</p></div><span class="go" aria-hidden="true">→</span></a>`).join("");
+$("gal").innerHTML=ORDER.map(k=>`<a class="av" href="#avatar" style="--c:${EL[k].c}">${char(k)}<div><h3>${EL[k].avatar}</h3><p><span class="el">${EL[k].name}</span> · ${EL[k].joke}</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("");
 
 // shuffle option order per question, stable per visit
 const perm=Q.map(()=>{const p=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p});
@@ -542,7 +542,7 @@ function render(){
  const box=$("qbox");
  if(step>=Q.length){showResult(false);return}
  const [q,opts]=Q[step];
- box.innerHTML=`<div class="bar"><i style="width:${step/Q.length*100}%"></i></div>
+ box.innerHTML=`<div class="bar"><i style="transform:scaleX(${Math.max(step,.25)/Q.length})"></i></div>
   <div class="qcount">Question ${step+1} of ${Q.length}${step===0?" · about 3 minutes":""}${step>=NATURE?" · how you feel lately":""}</div>
   <div class="qtext">${q}…</div>
   <p class="small" style="margin:-8px 0 14px">${step<NATURE?"Think about how you’ve been for most of your life, not just this week. ":"This part is about the last few weeks. "}Pick the one that fits best, or two if you’re torn.</p>
@@ -649,7 +649,7 @@ function showTab(i){
  stopBreath();tab=i;
  document.querySelectorAll(".tabs button").forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});
  const pn=$("panel");pn.innerHTML=panel(i);pn.style.animation="none";pn.offsetHeight;pn.style.animation="";
- requestAnimationFrame(()=>pn.querySelectorAll(".meter i").forEach(x=>x.style.width=x.dataset.w+"%"));
+ requestAnimationFrame(()=>pn.querySelectorAll(".meter i").forEach((x,i)=>{x.style.transitionDelay=i*50+"ms";x.style.transform=`scaleX(${x.dataset.w/100})`}));
  $("pPrev").style.visibility=i?"visible":"hidden";$("pNext").textContent=i<TABS.length-1?`Next: ${TABS[i+1]}`:"Book my free session";
  {const on=document.querySelector(".tabs .on"),st=on&&on.parentElement;if(st){const l=on.offsetLeft-st.offsetLeft,r=l+on.offsetWidth;if(l<st.scrollLeft)st.scrollLeft=l-8;else if(r>st.scrollLeft+st.clientWidth)st.scrollLeft=r-st.clientWidth+8}}
 }
@@ -738,7 +738,7 @@ if(FRIEND){const F=EL[FRIEND];const fb=$("friend");fb.hidden=false;fb.innerHTML=
 
 // optional content: photo, testimonials, calendar, analytics
 $("vidBtn").addEventListener("click",()=>{track("video-play");$("vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.youtube)}?autoplay=1&rel=0" title="Natasha introduces herself" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
-if(CONFIG.photo){$("photo").src=CONFIG.photo;$("photo").hidden=false;$("photoEmpty").hidden=true;$("photoWrap").hidden=false}
+if(CONFIG.photo){const im=new Image();im.id="photo";im.alt="Natasha practising yoga";im.loading="lazy";im.src=CONFIG.photo;$("photoWrap").prepend(im);$("photoEmpty").hidden=true;$("photoWrap").hidden=false}
 if(CONFIG.heroPhoto&&$("vidImg"))$("vidImg").src=CONFIG.heroPhoto;
 $("heroPlay").addEventListener("click",()=>{track("hero-play");const b=$("vidBtn");if(b)b.click();$("meet-nats").scrollIntoView({block:"center"})});
 {const mb=$("menuBtn"),mp=$("menuPanel"),set=o=>{mb.setAttribute("aria-expanded",o);mp.hidden=!o};mb.addEventListener("click",()=>set(mp.hidden));mp.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});addEventListener("keydown",e=>{if(e.key==="Escape"&&!mp.hidden){set(false);mb.focus()}})}

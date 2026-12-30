@@ -21,7 +21,7 @@ BREATHE = {
 .stage{display:grid;justify-items:center;gap:18px;text-align:center}
 .ring{position:relative;width:min(400px,80vw);aspect-ratio:1;display:grid;place-items:center}
 .ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed var(--line);border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent)}
-.orb{width:100%;height:100%;border-radius:50%;background:var(--acc);background:radial-gradient(circle at 40% 34%,#fffaf1 0,color-mix(in srgb,var(--acc) 35%,#fffaf1) 48%,color-mix(in srgb,var(--acc) 70%,#1c2c4c) 100%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 20px 60px -20px #1c2c4c66}
+.orb{width:100%;height:100%;border-radius:50%;background:var(--acc);background:radial-gradient(circle at 40% 34%,#fffaf1 0,color-mix(in srgb,var(--acc) 35%,#fffaf1) 48%,color-mix(in srgb,var(--acc) 70%,#1c2c4c) 100%);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 20px 60px -20px var(--shadow)}
 .say b{font:400 clamp(26px,4vw,34px) Marcellus,Georgia,serif;color:var(--ink)}
 .cnt{position:absolute;inset:0;display:grid;place-items:center;font:500 26px Jost,sans-serif;color:#1c2c4c;pointer-events:none}
 .left{font-size:15px;color:var(--soft);min-height:1.4em}
@@ -31,7 +31,6 @@ BREATHE = {
     "body": """<section class="band"><div class="wrap tool">
   <div>
     <div class="crumb"><a href="../">Home</a> / Breathing tool</div>
-    <span class="hand">Free tool</span>
     <h1>Breathe with me</h1>
     <figure class="art art-sm">__SEATED__</figure>
     <p class="lead">Pick a rhythm and a time, then follow the circle. Breathe in as it grows, and out as it gets smaller.</p>
@@ -114,7 +113,6 @@ textarea{min-height:90px;resize:vertical}
 </style>""",
     "body": """<section class="band"><div class="narrow">
   <div class="crumb"><a href="../">Home</a> / Health form</div>
-  <span class="hand">Before your first class</span>
   <h1>Your health form</h1>
   <p class="lead">This helps me plan a practice that's safe for your body. It takes about three minutes.</p>
   <p class="small">Only I see your answers. I use them to plan your classes and keep you safe, and you can ask me to delete them at any time.</p>
