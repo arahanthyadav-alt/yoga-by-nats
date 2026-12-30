@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga by Nats</title>
-<meta name="description" content="Yoga with Natasha in Bengaluru and online. Slow, steady, strong classes for calmer nerves and a happier body. Take the 2-minute avatar quiz or book a free chat.">
+<meta name="description" content="Yoga with Natasha in Bengaluru and online. Slow, steady, strong classes for calmer nerves and a happier body. Take the 3-minute avatar quiz or book a free chat.">
 <link rel="canonical" href="https://arahanthyadav-alt.github.io/yoga-by-nats/">
 <meta name="theme-color" content="#f7f2ea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yoga by Nats">
 <meta property="og:title" content="What's your yoga avatar? | Yoga by Nats">
-<meta property="og:description" content="Ten questions, two minutes. Find your element, your strengths and the yoga that suits you.">
+<meta property="og:description" content="Fourteen questions, three minutes. Find your element, your strengths and the yoga that suits you.">
 <meta property="og:url" content="https://arahanthyadav-alt.github.io/yoga-by-nats/">
 <meta property="og:image" content="https://arahanthyadav-alt.github.io/yoga-by-nats/og/og-main.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -295,7 +295,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 </style>
 <section class="band quiz" id="avatar"><div class="wrap">
   <h2>Which one are you?</h2>
-  <p class="sub">Ten quick questions. Pick whatever sounds like you, and more than one answer is fine. At the end you’ll see your avatar, what you’re good at, what trips you up, and the kind of yoga I’d suggest for you.</p>
+  <p class="sub">Fourteen quick questions, about three minutes. The first twelve are about how you’ve been for most of your life; the last two are about how you feel lately. Pick the answer that fits best, or two if you’re torn. At the end you’ll see your avatar, how clearly it shows up in you, what you’re good at, what trips you up, and the yoga I’d suggest for you.</p>
   <div class="friend" id="friend" hidden></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
 </div></section>
@@ -493,23 +493,43 @@ const ART={
 };
 const char=(k,cls="")=>`<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${EL[k].avatar}">${ART[k](EL[k].c)}</svg>`;
 const ORDER=["earth","water","fire","air","space"];
+// Quiz design: questions 1-12 measure your lasting nature (how you’ve been for most of your life),
+// based on the traditional Ayurvedic body-mind types. Questions 13-14 measure how you feel lately;
+// they shape the "right now" advice but never change your avatar. Options are always in the order
+// earth, water, fire, air, space (shuffled on screen). Up to two picks per question.
+const NATURE=12;
 const Q=[
- ["My body type is closest to",["Broad and sturdy frame","Soft, curvy frame","Medium, athletic frame","Slim, light frame","Tall or long-limbed frame"]],
+ ["For most of my life, my natural build has been",["Broad, solid and strong","Soft and rounded, with gentle curves","Medium and muscular; I tone up easily","Slim and light; my joints show","Tall or long-limbed, with a light frame"]],
+ ["My weight tends to",["Go on easily and come off slowly","Change with water retention or my cycle","Stay fairly steady when I’m active","Drop when I’m stressed or busy","Change without me noticing; I rarely think about it"]],
+ ["My body usually runs",["Cool and steady; I don’t sweat much","Comfortable, but I swell or feel puffy in the heat","Warm; I sweat easily and dislike the heat","Cold, especially my hands and feet; dry skin","Sensitive; I feel every change in weather, noise or light"]],
+ ["My appetite is",["Mild; I can easily skip a meal","Tied to my mood; I eat for comfort","Strong; I get irritable if I miss a meal","Irregular; starving one day, not hungry the next","Easy to forget; I lose track of meals"]],
+ ["My digestion is usually",["Slow; I feel heavy after big meals","Prone to bloating or water retention","Quick, with acidity or heartburn now and then","Unpredictable, with gas or constipation","Light; I do best on small, simple meals"]],
+ ["My sleep is",["Deep and long; I hate waking up","Good when I’m happy, poor when I’m upset","Short but sound; I wake up ready to go","Light and broken; my mind keeps me up","Full of vivid dreams; I wake up somewhere else"]],
  ["My energy through the day is",["Steady, but slow to get going","Up and down with my mood","High and focused, then I burn out","In bursts, then I crash","Low in my body, alive in my mind"]],
- ["Under stress, I usually",["Shut down or withdraw","Get emotional or tearful","Get irritated or angry","Get anxious and overthink","Zone out or feel disconnected"]],
- ["My sleep is",["Deep and long; hard to wake up","Good, but affected by my emotions","Short but sound","Light and broken; hard to fall asleep","Full of vivid dreams"]],
- ["My appetite and digestion",["Slow and steady; I’m rarely very hungry","Often feel bloated or puffy","Strong; I get cranky when hungry","Unpredictable; it changes day to day","My appetite comes and goes with my mood"]],
- ["I feel best in weather that is",["Warm and dry","Warm and sunny","Cool and fresh","Warm and humid","Anything; I adapt"]],
+ ["When I’m stressed, I tend to",["Shut down or withdraw","Get emotional or tearful","Get irritated or angry","Get anxious and overthink","Zone out or feel disconnected"]],
  ["My mind is usually",["Calm, steady and practical","Caring, sensitive and intuitive","Sharp, goal-driven and competitive","Quick, creative and restless","Reflective, spiritual and dreamy"]],
- ["When I make decisions, I",["Take my time, then stick with it","Go with my feelings","Decide fast and act","Keep changing my mind","Need time alone to reflect"]],
- ["The movement I enjoy most is",["Slow and steady, like walking","Flowing, like dance or swimming","Challenging; I like to push myself","Varied; I get bored with routine","Stillness, like meditation or breathwork"]],
- ["Right now, I most need to feel",["Energised and motivated","Emotionally balanced","Calm and cooled down","Grounded and settled","Present in my body"]]
+ ["When I learn something new, I",["Learn slowly, but never forget","Remember how it made me feel","Grasp it fast and want to master it","Pick it up quickly and forget it quickly","See the big picture before the details"]],
+ ["With change and decisions, I",["Prefer routine and decide slowly","Go with my heart and what feels right","Decide fast and push ahead","Love change, but keep changing my mind","Need quiet time alone before deciding"]],
+ ["With people, I’m usually",["Loyal and steady; a few friends for life","Warm and caring; I feel what others feel","Direct and confident; I take the lead","Chatty and lively; I know lots of people","Quiet and deep; I enjoy my own company"]],
+ ["Lately, I’ve been feeling",["Heavy, tired or stuck","Emotional or overwhelmed","Irritable, wired or burnt out","Anxious, restless or scattered","Foggy, spaced out or disconnected"]],
+ ["What would help me most right now is",["More energy and motivation","Feeling emotionally steady","Cooling down and slowing down","Feeling grounded and calm","Feeling present in my body"]]
 ];
+// Pure scoring, also used by the accuracy tests: answers -> avatar, blend and "right now" element.
+function computeResult(answers){
+ const z=()=>({earth:0,water:0,fire:0,air:0,space:0}),s=z(),body=z(),now=z();
+ answers.forEach((a,q)=>{if(!a||!a.length)return;a.forEach(i=>{const k=ORDER[i],w=1/a.length;if(q<NATURE){s[k]+=w;if(q<6)body[k]+=w;if(q===7)body[k]+=w*.01}else now[k]+=w})});
+ const ranked=[...ORDER].sort((x,y)=>(s[y]-s[x])||(body[y]-body[x]));
+ const top=ranked[0],sec=ranked[1],margin=(s[top]-s[sec])/NATURE,share=s[top]/NATURE;
+ const nowTop=[...ORDER].sort((x,y)=>now[y]-now[x])[0],nowSet=Object.values(now).some(v=>v>0);
+ const strong=margin>=0.3&&share>=0.46,blend=margin<0.09;
+ return {s,top,sec,mixed:blend,strength:strong?"strong":blend?"blend":"clear",share,now:nowSet?nowTop:null};
+}
+window.__ybnQuiz={computeResult,Q,ORDER,NATURE};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let ans=[],step=0,result=null;
-try{const s=JSON.parse(localStorage.getItem("ybn-quiz2")||"null");if(s&&Array.isArray(s.ans)&&s.ans.every(Array.isArray)){ans=s.ans;step=Math.min(s.step||0,Q.length)}}catch(e){}
-const save=()=>{try{localStorage.setItem("ybn-quiz2",JSON.stringify({ans,step}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem("ybn-quiz3")||"null");if(s&&Array.isArray(s.ans)&&s.ans.every(Array.isArray)){ans=s.ans;step=Math.min(s.step||0,Q.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem("ybn-quiz3",JSON.stringify({ans,step}))}catch(e){}};
 
 // element ring in hero
 $("ring").innerHTML=ORDER.map((k,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return `<span style="left:${50+40.5*Math.cos(a)}%;top:${50+40.5*Math.sin(a)}%"><b>${char(k)}</b></span>`}).join("");
@@ -523,14 +543,14 @@ function render(){
  if(step>=Q.length){showResult(false);return}
  const [q,opts]=Q[step];
  box.innerHTML=`<div class="bar"><i style="width:${step/Q.length*100}%"></i></div>
-  <div class="qcount">Question ${step+1} of ${Q.length}${step===0?" · about 2 minutes":""}</div>
+  <div class="qcount">Question ${step+1} of ${Q.length}${step===0?" · about 3 minutes":""}${step>=NATURE?" · how you feel lately":""}</div>
   <div class="qtext">${q}…</div>
-  <p class="small" style="margin:-8px 0 14px">Pick all that feel like you.</p>
+  <p class="small" style="margin:-8px 0 14px">${step<NATURE?"Think about how you’ve been for most of your life, not just this week. ":"This part is about the last few weeks. "}Pick the one that fits best, or two if you’re torn.</p>
   <div class="opts">${perm[step].map(i=>{const on=(ans[step]||[]).includes(i);return `<button class="opt${on?" on":""}" data-i="${i}" aria-pressed="${on}"><span class="tick" aria-hidden="true"></span>${opts[i]}</button>`}).join("")}</div>
   <div class="qnav"><button id="back" ${step?"":"style='visibility:hidden'"}>Back</button><button class="btn" id="next" ${(ans[step]||[]).length?"":"disabled"}>${step===Q.length-1?"See my avatar":"Next"}</button></div>
   ${ans.some(a=>a&&a.length)?`<div style="text-align:center"><button class="restart-link" id="restart">Start over</button></div>`:""}`;
 }
-function score(){const s={earth:0,water:0,fire:0,air:0,space:0};ans.forEach(a=>{if(a&&a.length)a.forEach(i=>s[ORDER[i]]+=1/a.length)});return s}
+
 const X={
  earth:{b1:"#3a2c1b",b2:"#7a5d38",
   why:"You have the stamina; what you need is spark. A warming, flowing practice gets energy moving and lifts heaviness from body and mood.",
@@ -601,14 +621,15 @@ const NEEDS={earth:"a spark of energy",water:"structure",fire:"cooling down",air
 const BASE=location.origin+location.pathname.replace(/index\.html$/,"");
 const track=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
 function panel(i){
- const {top,sec,s,mixed}=result,E=EL[top],Y=X[top],ranked=[...ORDER].sort((a,b)=>s[b]-s[a]);
+ const {top,sec,s,mixed,now}=result,E=EL[top],Y=X[top],ranked=[...ORDER].sort((a,b)=>(s[b]-s[a])||(b===top)-(a===top));
  const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
  const P={
-  "You":()=>`<h4>Your element mix</h4><p>${mixed?`You’re an even blend of ${E.name} and ${EL[sec].name}.`:`${E.name} leads, with ${EL[sec].name} close behind.`} Everyone has all five; this is your current balance, and it can shift with season, stress and life stage.</p>
-   <div class="meters">${ranked.map(k=>`<div class="meter"><span>${EL[k].name}</span><div><i data-w="${s[k]/Q.length*100}" style="background:${k===top?"#fff":EL[k].c}"></i></div><em>${Math.round(s[k]/Q.length*100)}%</em></div>`).join("")}</div>`,
+  "You":()=>`<h4>Your element mix</h4><p>${mixed?`Your answers sit almost evenly between ${E.name} and ${EL[sec].name}, so you’re a genuine blend. Read both avatars; you’ll probably recognise yourself in each.`:result.strength==="strong"?`${E.name} comes through clearly in your answers. This is your natural make-up, the way you’ve been for most of your life.`:`${E.name} leads, with ${EL[sec].name} as your second element.`} Everyone has all five elements in them; this shows which ones show up most in you.</p>
+   <div class="meters">${ranked.map(k=>`<div class="meter"><span>${EL[k].name}</span><div><i data-w="${s[k]/NATURE*100}" style="background:${k===top?"#fff":EL[k].c}"></i></div><em>${Math.round(s[k]/NATURE*100)}%</em></div>`).join("")}</div>
+   ${mixed?`<p class="small" style="margin-top:10px">Your second avatar: <strong>${EL[sec].avatar}</strong>, “${EL[sec].joke}”</p>`:""}`,
   "Strengths":()=>`<h4>What you’re good at</h4>${L(E.pros)}<p class="small" style="margin-top:12px">Yoga doesn’t change who you are. It helps you use these strengths without running yourself down.</p>`,
   "Watch out for":()=>`<h4>What tends to trip you up</h4>${L(E.cons)}<p class="small" style="margin-top:12px">When one element runs the show for too long, it tips out of balance. That’s where the right practice helps.</p>`,
-  "Your yoga":()=>`<h4>Yoga that suits you</h4><p>${Y.why}</p>${L(E.styles)}${mixed?`<p class="small" style="margin-top:12px">With your strong ${EL[sec].name} side, your plan would also include ${EL[sec].styles[0].toLowerCase()}.</p>`:""}<p class="small" style="margin-top:12px">A good start: two to three sessions a week.</p>`,
+  "Your yoga":()=>`<h4>Yoga that suits you</h4><p>${Y.why}</p>${L(E.styles)}${mixed?`<p class="small" style="margin-top:12px">With your strong ${EL[sec].name} side, your plan would also include ${EL[sec].styles[0].toLowerCase()}.</p>`:""}${now?`<div style="margin-top:16px;padding-top:14px;border-top:1px solid #ffffff33"><strong>Right now:</strong> ${now===top?`your answers about the last few weeks point the same way as your nature, so lean into the practices above, gently.`:`you’ve been feeling more like ${EL[now].name} lately, so begin with ${NEEDS[now]}. A good first practice: the ${X[now].breath.name.toLowerCase()}, a few minutes a day.`}</div>`:""}<p class="small" style="margin-top:12px">A good start: two to three sessions a week.</p>`,
   "Breathe":()=>`<div class="breath"><h4 style="margin:0">${Y.breath.name}</h4><p style="margin:0;max-width:46ch">${Y.breath.how}</p>
    <div class="orb" id="orb" style="--c:${E.c};transition-duration:1s"><span id="orbT">Ready</span></div><p class="small" id="brRound" style="margin:0">&nbsp;</p>
    <button class="btn" id="brBtn">Start (6 rounds)</button></div>`,
@@ -633,15 +654,13 @@ function showTab(i){
  {const on=document.querySelector(".tabs .on"),st=on&&on.parentElement;if(st){const l=on.offsetLeft-st.offsetLeft,r=l+on.offsetWidth;if(l<st.scrollLeft)st.scrollLeft=l-8;else if(r>st.scrollLeft+st.clientWidth)st.scrollLeft=r-st.clientWidth+8}}
 }
 function showResult(playNow){
- const s=score();const ranked=[...ORDER].sort((a,b)=>s[b]-s[a]);
- const top=ranked[0],sec=ranked[1],E=EL[top],Y=X[top];
- const mixed=Math.abs(s[top]-s[sec])<0.01;
- result={top,sec,s,mixed};
+ const R=computeResult(ans),{s,top,sec,mixed}=R,E=EL[top],Y=X[top];
+ result=R;
  TABS=[...baseTabs,...(FRIEND?["You + friend"]:[]),"Share"];track("quiz-result-"+top);
  const box=$("qbox");box.classList.add("res");box.style.setProperty("--b1",Y.b1);box.style.setProperty("--b2",Y.b2);
  box.innerHTML=`<canvas class="fx" aria-hidden="true"></canvas><div class="in">
   <div class="rhead"><div>
-   <div class="qcount">Your yoga avatar</div><h3 tabindex="-1">${E.avatar}</h3><p class="mix" style="margin:0">${E.name} element${mixed?` + ${EL[sec].name}`:""}</p>
+   <div class="qcount">Your yoga avatar</div><h3 tabindex="-1">${E.avatar}</h3><p class="mix" style="margin:0">${mixed?`A blend of ${E.name} and ${EL[sec].name}`:R.strength==="strong"?`Strongly ${E.name}`:`Mostly ${E.name}, with some ${EL[sec].name}`}</p>
    <p class="joke">“${E.joke}”</p><p style="margin-top:10px">${E.line}</p></div>
    <div class="badge">${char(top)}</div></div>
   <div class="tabs" role="tablist" aria-label="Your result">${TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t}</button>`).join("")}</div>
@@ -656,7 +675,8 @@ function showResult(playNow){
 function clearResult(){stopBreath();cancelAnimationFrame(FX.raf);if(FX.ro)FX.ro.disconnect();$("qbox").classList.remove("res")}
 $("qbox").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.i!==undefined){const i=+b.dataset.i,a=ans[step]||[];ans[step]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();
+ if(b.dataset.i!==undefined){const i=+b.dataset.i,a=ans[step]||[];ans[step]=a.includes(i)?a.filter(x=>x!==i):[...a,i].slice(-2);save();
+  if(!a.includes(i)&&a.length>=2){render();return}
   b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));$("next").disabled=!ans[step].length;return}
  if(b.id==="next"){if(!(ans[step]||[]).length)return;if(step===0)track("quiz-start");step++;save();if(step>=Q.length)showResult(true);else render();$("qbox").scrollIntoView({block:"start"});return}
  if(b.dataset.t!==undefined){showTab(+b.dataset.t);return}
@@ -751,7 +771,7 @@ $("lead").addEventListener("submit",e=>{
  if(wantPlan&&!email){$("fErr").textContent="Add your email to receive your 7-day plan, or untick that box.";$("fEmail").focus();return}
  $("fErr").textContent="";
  let av="Not taken yet";
- if(result){const E=EL[result.top];av=`${E.avatar} - ${E.name}${result.mixed?" + "+EL[result.sec].name:""} (`+ORDER.map(k=>`${EL[k].name} ${Math.round(result.s[k]/Q.length*100)}%`).join(", ")+")"}
+ if(result){const E=EL[result.top];av=`${E.avatar} - ${E.name}${result.mixed?" + "+EL[result.sec].name:""} (`+ORDER.map(k=>`${EL[k].name} ${Math.round(result.s[k]/NATURE*100)}%`).join(", ")+")"+(result.now?`; lately feeling more ${EL[result.now].name}`:"")}
  const lead={name,phone,email,interest:v("fWant"),freeSession:/free/i.test(v("fWant")),avatar:result?result.top:"",avatarText:av,friend:FRIEND||"",notes:v("fNote"),wantPlan:!!wantPlan,page:BASE};
  track("lead-submit");
  if(CONFIG.sheetUrl)fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead)}).catch(()=>{});

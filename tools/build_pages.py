@@ -64,7 +64,7 @@ def page(slug, title, description, body, extra_head="", script=""):
 def cta(text="Want a practice made for you?"):
     return f'''<section class="band cta-band"><div class="narrow">
   <h2 style="margin-top:0">{text}</h2>
-  <p class="soft">Take the 2-minute avatar quiz, or book a free 15-minute chat with me.</p>
+  <p class="soft">Take the 3-minute avatar quiz, or book a free 15-minute chat with me.</p>
   <div class="row"><a class="btn" href="../#book">Book a free chat</a><a class="btn ghost" href="../#avatar">Find your yoga avatar</a></div>
 </div></section>'''
 

@@ -81,7 +81,7 @@ Put the photos in a `photos/` folder (WebP or JPG, under 300 KB each) and set in
 ## 10. Installing the site like an app
 Visitors can add the site to their home screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app).
 The breathing tool then works offline. If you ever change a file and visitors keep seeing the old one,
-raise the number in `const CACHE = "ybn-v15"` at the top of `sw.js` (e.g. to `ybn-v16`).
+raise the number in `const CACHE = "ybn-v16"` at the top of `sw.js` (e.g. to `ybn-v16`).
 
 ## 11. Rebuilding the inner pages
 The breathing tool, health form and topic pages are generated. After editing anything in `tools/`
